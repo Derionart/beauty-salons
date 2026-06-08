@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Салон Красоты</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0c0c0d; --surface: #131315; --surface2: #1a1a1e; --rose: #ff3d6e; --rose-dim: rgba(255,61,110,0.15); --white: #f5f5f7; --muted: #5a5a62; --border: rgba(255,255,255,0.06); --text: #e8e8ec; }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
+.cursor { position: fixed; width: 8px; height: 8px; background: var(--rose); border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%,-50%); transition: transform .1s; }
+.cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(255,61,110,0.5); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform .18s ease, width .2s, height .2s; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; align-items: center; justify-content: space-between; padding: 1.6rem 5vw; background: rgba(12,12,13,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; letter-spacing: .06em; color: var(--white); text-decoration: none; }
+.logo sup { font-size: .55em; color: var(--rose); vertical-align: super; margin-left: 2px; }
+.nav-center { display: flex; gap: 2.5rem; list-style: none; }
+.nav-center a { font-size: .7rem; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+.nav-center a:hover { color: var(--white); }
+.nav-cta { font-family: 'DM Sans', sans-serif; font-size: .65rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; background: var(--rose); color: #fff; border: none; padding: .7rem 1.6rem; cursor: none; transition: opacity .2s; }
+.nav-cta:hover { opacity: .85; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; background: none; border: none; }
+.hamburger span { display:block; width:22px; height:1px; background:var(--white); }
+.mobile-overlay { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 490; flex-direction: column; align-items: center; justify-content: center; gap: 3rem; }
+.mobile-overlay.open { display: flex; }
+.mobile-overlay a { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-style: italic; color: var(--white); text-decoration: none; }
+.mobile-overlay a:hover { color: var(--rose); }
+.mob-x { position: absolute; top: 1.5rem; right: 5vw; background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: none; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 80px 5vw 6vw; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(rgba(12,12,13,0.85), rgba(12,12,13,0.95)), url('https://images.pexels.com/photos/8534062/pexels-photo-8534062.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover; }
+.hero-lines { position: absolute; inset: 0; background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%); }
+.hero-number { position: absolute; top: 50%; right: 5vw; transform: translateY(-50%); font-family: 'Playfair Display', serif; font-size: clamp(12rem, 22vw, 22rem); font-weight: 900; color: rgba(255,255,255,0.025); line-height: 1; user-select: none; letter-spacing: -.03em; }
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero-tag { display: inline-flex; align-items: center; gap: .6rem; font-size: .6rem; font-weight: 400; letter-spacing: .25em; text-transform: uppercase; color: var(--rose); margin-bottom: 2rem; opacity: 0; animation: slideRight .8s .2s forwards; }
+.hero-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--rose); }
+.hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 8vw, 8rem); font-weight: 900; line-height: .95; letter-spacing: -.02em; margin-bottom: 2.5rem; opacity: 0; animation: slideRight .8s .4s forwards; }
+.hero-h1 em { font-style: italic; font-weight: 400; color: var(--rose); }
+.hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 2rem; opacity: 0; animation: slideRight .8s .6s forwards; }
+.hero-desc { font-size: .8rem; font-weight: 300; line-height: 2; color: var(--muted); max-width: 360px; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-rose { font-family: 'DM Sans', sans-serif; font-size: .65rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; background: var(--rose); color: #fff; border: none; padding: .9rem 2rem; cursor: none; text-decoration: none; display: inline-block; transition: opacity .2s; }
+.btn-rose:hover { opacity: .85; }
+.btn-outline { font-family: 'DM Sans', sans-serif; font-size: .65rem; font-weight: 400; letter-spacing: .15em; text-transform: uppercase; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.15); padding: .9rem 2rem; cursor: none; text-decoration: none; display: inline-block; transition: border-color .2s; }
+.btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+.marquee-wrap { background: var(--rose); padding: .7rem 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 22s linear infinite; gap: 0; }
+.marquee-track span { font-size: .6rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #fff; padding: 0 2.5rem; }
+.marquee-track span::after { content: '★'; margin-left: 2.5rem; font-size: .45rem; opacity: .6; }
+#services { padding: 8vw 5vw; border-top: 1px solid var(--border); }
+.sec-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 4rem; }
+.sec-eyebrow { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--rose); margin-bottom: .8rem; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.1; color: var(--white); }
+.sec-title em { font-style: italic; font-weight: 400; }
+.pills { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pill { font-family: 'DM Sans', sans-serif; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: .5rem 1.1rem; cursor: none; transition: all .2s; border-radius: 100px; }
+.pill.active, .pill:hover { background: var(--rose); border-color: var(--rose); color: #fff; }
+.svc-list { display: flex; flex-direction: column; }
+.svc-row { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--border); cursor: none; gap: 1rem; transition: background .2s; display: none; }
+.svc-row.visible { display: flex; }
+.svc-row:hover .svc-name { color: var(--rose); }
+.svc-row:hover .svc-arrow { transform: translateX(6px); }
+.svc-left { display: flex; align-items: center; gap: 2rem; flex: 1; min-width: 0; }
+.svc-idx { font-family: 'Playfair Display', serif; font-size: .75rem; font-style: italic; color: var(--muted); min-width: 2rem; }
+.svc-info { min-width: 0; }
+.svc-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 400; color: var(--white); transition: color .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.svc-sub { font-size: .62rem; color: var(--muted); font-weight: 300; margin-top: .2rem; letter-spacing: .05em; }
+.svc-right { display: flex; align-items: center; gap: 2.5rem; flex-shrink: 0; }
+.svc-dur { font-size: .6rem; color: var(--muted); letter-spacing: .1em; text-align: right; }
+.svc-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 400; color: var(--rose); text-align: right; min-width: 90px; }
+.svc-arrow { color: var(--muted); font-size: .9rem; transition: transform .2s; }
+.about { padding: 8vw 5vw; display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; border-top: 1px solid var(--border); }
+.about-left .sec-eyebrow { margin-bottom: .8rem; }
+.about-left .sec-title { margin-bottom: 2rem; }
+.about-left p { font-size: .78rem; font-weight: 300; line-height: 2; color: var(--muted); margin-bottom: 1rem; }
+.numbers-row { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.num-big { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--rose); line-height: 1; }
+.num-label { font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
+.about-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--border); aspect-ratio: 1; }
+.about-cell { background: var(--surface); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; position: relative; overflow: hidden; }
+.about-cell:first-child { background: var(--rose); }
+.about-cell-label { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .4rem; }
+.about-cell-value { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #fff; }
+.about-cell-bg { position: absolute; top: -1rem; right: -1rem; font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: rgba(255,255,255,.07); line-height: 1; user-select: none; }
+.team { padding: 8vw 5vw; border-top: 1px solid var(--border); }
+.team .sec-title { margin-bottom: 3rem; }
+.team-scroll { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; background: var(--border); }
+.team-card { background: var(--surface); overflow: hidden; position: relative; cursor: pointer; }
+.team-card:hover .team-overlay { opacity: 1; }
+.team-card:hover .team-photo-area img { transform: scale(1.05); }
+.team-photo-area { aspect-ratio: 2/3; background: var(--surface2); position: relative; overflow: hidden; }
+.team-photo-area img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.team-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,61,110,.35) 0%, transparent 60%); opacity: 0; transition: opacity .3s; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1rem; font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+.team-overlay::after { content: 'Подробнее →'; }
+.team-info { padding: 1.2rem 1.2rem 1.4rem; }
+.team-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 400; color: var(--white); margin-bottom: .3rem; }
+.team-spec { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); }
+.lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 2000; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+.lightbox.open { display: flex; }
+.lb-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; transition: color .2s; }
+.lb-close:hover { color: var(--rose); }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); font-size: 3rem; cursor: pointer; transition: color .2s; z-index: 1; }
+.lb-prev:hover, .lb-next:hover { color: var(--rose); }
+.lb-prev { left: 2rem; }
+.lb-next { right: 2rem; }
+.lb-inner { display: flex; gap: 3rem; align-items: center; max-width: 800px; width: 90%; }
+.lb-img { width: 280px; height: 380px; object-fit: cover; flex-shrink: 0; }
+.lb-caption { flex: 1; }
+.lb-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; }
+.lb-spec { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.5rem; }
+.lb-bio { font-size: .78rem; font-weight: 300; line-height: 2; color: var(--muted); }
+.reviews-section { padding: 8vw 5vw; border-top: 1px solid var(--border); }
+.reviews-carousel { position: relative; overflow: hidden; }
+.reviews-track { display: flex; gap: 1.5rem; transition: transform .4s ease; }
+.review-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem; flex: 0 0 calc(33.33% - 1rem); display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+.review-rating { color: var(--rose); font-size: 1rem; letter-spacing: .1em; }
+.review-text { font-size: .78rem; font-weight: 300; line-height: 2; color: var(--text); font-style: italic; flex: 1; }
+.review-author { display: flex; align-items: center; gap: .8rem; }
+.review-ava { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.review-name { font-size: .75rem; font-weight: 500; color: var(--white); }
+.review-date { font-size: .6rem; font-weight: 300; color: var(--muted); }
+.reviews-nav { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
+.rv-btn { background: none; border: 1px solid var(--border); color: var(--muted); font-size: 1.4rem; width: 42px; height: 42px; cursor: pointer; transition: all .2s; border-radius: 50%; }
+.rv-btn:hover { border-color: var(--rose); color: var(--rose); }
+.rv-dots { display: flex; gap: .5rem; }
+.rv-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); cursor: pointer; transition: background .2s, transform .2s; }
+.rv-dot.active { background: var(--rose); transform: scale(1.3); }
+.calc-section { padding: 8vw 5vw; border-top: 1px solid var(--border); background: var(--surface); }
+.calc-inner { display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: start; margin-top: 1rem; }
+.calc-services { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.calc-item { display: flex; align-items: center; }
+.calc-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--rose); cursor: pointer; flex-shrink: 0; margin-right: .7rem; }
+.calc-item label { font-size: .74rem; font-weight: 300; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; width: 100%; gap: .5rem; }
+.calc-item label span { color: var(--muted); font-size: .68rem; white-space: nowrap; }
+.calc-result { background: var(--surface2); border: 1px solid var(--border); padding: 2rem; position: sticky; top: 100px; text-align: center; }
+.calc-total-label { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+.calc-total { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--rose); line-height: 1; margin-bottom: 1rem; }
+.calc-note { font-size: .62rem; font-weight: 300; color: var(--muted); line-height: 1.7; }
+.live-status { display: inline-flex; align-items: center; gap: .6rem; background: var(--surface2); border: 1px solid var(--border); padding: .5rem 1rem; margin-bottom: 1.5rem; font-size: .65rem; letter-spacing: .1em; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.live-dot.open { background: #22c55e; animation: pulse 2s infinite; }
+.live-dot.closed { background: var(--muted); }
+.live-text { color: var(--muted); }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.4); } 50% { box-shadow: 0 0 0 5px rgba(34,197,94,0); } }
+#booking { padding: 8vw 5vw; border-top: 1px solid var(--border); display: grid; grid-template-columns: 5fr 6fr; gap: 6vw; align-items: start; }
+.booking-left .sec-title { margin-bottom: 1.5rem; }
+.booking-left p { font-size: .78rem; font-weight: 300; line-height: 2; color: var(--muted); margin-bottom: 2rem; }
+.contact-items { display: flex; flex-direction: column; gap: .9rem; }
+.ci { display: flex; align-items: center; gap: 1rem; font-size: .7rem; color: var(--muted); }
+.ci-dot { width: 6px; height: 6px; background: var(--rose); border-radius: 50%; flex-shrink: 0; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.5rem; }
+.fg { display: flex; flex-direction: column; gap: .5rem; }
+.fg.wide { grid-column: 1/-1; }
+.fg label { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.fg input, .fg select, .fg textarea { font-family: 'DM Sans', sans-serif; font-size: .78rem; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: .85rem 1rem; outline: none; transition: border-color .2s; width: 100%; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--rose); }
+.fg select { cursor: none; }
+.fg textarea { resize: none; height: 80px; }
+.form-submit { grid-column: 1/-1; font-family: 'DM Sans', sans-serif; font-size: .65rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; background: var(--rose); color: #fff; border: none; padding: 1.1rem; cursor: none; transition: opacity .2s; width: 100%; margin-top: .5rem; }
+.form-submit:hover { opacity: .85; }
+footer { border-top: 1px solid var(--border); padding: 4rem 5vw 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand p { font-size: .7rem; font-weight: 300; color: var(--muted); line-height: 1.9; margin-top: .8rem; max-width: 220px; }
+.footer-col h4 { font-size: .55rem; letter-spacing: .25em; text-transform: uppercase; color: var(--rose); margin-bottom: 1.4rem; }
+.footer-col li { list-style: none; font-size: .7rem; font-weight: 300; color: var(--muted); margin-bottom: .7rem; cursor: none; transition: color .2s; }
+.footer-col li:hover { color: var(--white); }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border); font-size: .6rem; font-weight: 300; color: var(--muted); letter-spacing: .06em; }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-30px); } to   { opacity: 1; transform: translateX(0); } }
+@keyframes marquee { from { transform: translateX(0); } to   { transform: translateX(-50%); } }
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.rv.in { opacity: 1; transform: none; }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; } .about-right { display: none; } #booking { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1/-1; } .calc-inner { grid-template-columns: 1fr; } .lb-inner { flex-direction: column; gap: 1.5rem; align-items: center; } .lb-img { width: 200px; height: 260px; } }
+@media (max-width: 640px) { .nav-center, .nav-cta { display: none; } .hamburger { display: flex; } #services, .about, .team, #booking, footer { padding: 12vw 5vw; } .form-grid { grid-template-columns: 1fr; } .fg.wide { grid-column: 1; } .footer-grid { grid-template-columns: 1fr; } .numbers-row { gap: 1.5rem; } .svc-right { gap: 1rem; } .svc-dur { display: none; } .calc-services { grid-template-columns: 1fr; } .reviews-section, .calc-section { padding: 12vw 5vw; } .lb-prev { left: .5rem; } .lb-next { right: .5rem; } }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div><div class="cursor-ring" id="curRing"></div>
+
+<nav>
+  <a href="#" class="logo">NOIR<sup>®</sup></a>
+  <ul class="nav-center"><li><a href="#services">Услуги</a></li><li><a href="#about">О нас</a></li><li><a href="#team">Мастера</a></li><li><a href="#booking">Запись</a></li></ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+  <button class="hamburger" id="hbg"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-overlay" id="mobOverlay">
+  <button class="mob-x" id="mobX">✕</button>
+  <a href="#services" class="mmob">Услуги</a><a href="#about" class="mmob">О нас</a><a href="#team" class="mmob">Мастера</a><a href="#booking">Записаться</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div><div class="hero-number">N</div>
+  <div class="hero-content">
+    <div class="hero-tag">Салон премиум-класса · Барановичи</div>
+    <h1 class="hero-h1">ВАШ<br><em>НОВЫЙ</em><br>ОБРАЗ</h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">Пространство, где смелость встречается с мастерством. Авангардный подход к красоте для тех, кто не боится выделяться.</p>
+      <div class="hero-btns"><a href="#booking" class="btn-rose">Записаться</a><a href="#services" class="btn-outline">Услуги & Цены</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Стрижки</span><span>Окрашивание</span><span>Макияж</span><span>Маникюр</span><span>Брови & Ресницы</span><span>SPA</span><span>Кератин</span><span>Уход за лицом</span><span>Стайлинг</span>
+    <span>Стрижки</span><span>Окрашивание</span><span>Макияж</span><span>Маникюр</span><span>Брови & Ресницы</span><span>SPA</span><span>Кератин</span><span>Уход за лицом</span><span>Стайлинг</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="sec-header rv">
+    <div><div class="sec-eyebrow">Каталог услуг</div><h2 class="sec-title">Все, что нужно<br>для <em>идеального</em> образа</h2></div>
+    <div class="pills"><button class="pill active" data-c="all">Все</button><button class="pill" data-c="hair">Волосы</button><button class="pill" data-c="face">Лицо</button><button class="pill" data-c="nails">Ногти</button><button class="pill" data-c="brows">Брови</button><button class="pill" data-c="spa">SPA</button></div>
+  </div>
+
+  <div class="svc-list" id="svcList">
+    <div class="svc-row visible rv" data-c="hair"><div class="svc-left"><span class="svc-idx">01</span><div class="svc-info"><div class="svc-name">Женская стрижка</div><div class="svc-sub">Авторская техника · Wella Professionals</div></div></div><div class="svc-right"><div class="svc-dur">60–90 мин</div><div class="svc-price">от 94 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="hair"><div class="svc-left"><span class="svc-idx">02</span><div class="svc-info"><div class="svc-name">Мужская стрижка</div><div class="svc-sub">Классика и модерн · бритьё, укладка</div></div></div><div class="svc-right"><div class="svc-dur">45–60 мин</div><div class="svc-price">от 67 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="hair"><div class="svc-left"><span class="svc-idx">03</span><div class="svc-info"><div class="svc-name">Окрашивание Balayage</div><div class="svc-sub">Ручное окрашивание · профессиональные краски</div></div></div><div class="svc-right"><div class="svc-dur">2–3 часа</div><div class="svc-price">от 224 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="hair"><div class="svc-left"><span class="svc-idx">04</span><div class="svc-info"><div class="svc-name">Кератиновое выпрямление</div><div class="svc-sub">Разглаживание · восстановление · до 4 месяцев</div></div></div><div class="svc-right"><div class="svc-dur">3–4 часа</div><div class="svc-price">от 300 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="face"><div class="svc-left"><span class="svc-idx">07</span><div class="svc-info"><div class="svc-name">Аппаратная чистка лица</div><div class="svc-sub">Глубокое очищение · сужение пор</div></div></div><div class="svc-right"><div class="svc-dur">75 мин</div><div class="svc-price">от 168 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="face"><div class="svc-left"><span class="svc-idx">08</span><div class="svc-info"><div class="svc-name">Дневной макияж</div><div class="svc-sub">Натуральный образ · подбор оттенков</div></div></div><div class="svc-right"><div class="svc-dur">60 мин</div><div class="svc-price">от 131 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="nails"><div class="svc-left"><span class="svc-idx">11</span><div class="svc-info"><div class="svc-name">Маникюр + гель-лак</div><div class="svc-sub">Классика или комби</div></div></div><div class="svc-right"><div class="svc-dur">60 мин</div><div class="svc-price">от 67 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="nails"><div class="svc-left"><span class="svc-idx">12</span><div class="svc-info"><div class="svc-name">Наращивание ногтей</div><div class="svc-sub">Акрил · гель · полигель</div></div></div><div class="svc-right"><div class="svc-dur">90–120 мин</div><div class="svc-price">от 131 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="brows"><div class="svc-left"><span class="svc-idx">14</span><div class="svc-info"><div class="svc-name">Коррекция бровей</div><div class="svc-sub">По форме лица · хна · воск</div></div></div><div class="svc-right"><div class="svc-dur">30–45 мин</div><div class="svc-price">от 45 Руб.</div><div class="svc-arrow">→</div></div></div>
+    <div class="svc-row visible rv" data-c="spa"><div class="svc-left"><span class="svc-idx">17</span><div class="svc-info"><div class="svc-name">Расслабляющий массаж</div><div class="svc-sub">Шведский · снятие напряжения</div></div></div><div class="svc-right"><div class="svc-dur">60 мин</div><div class="svc-price">от 142 Руб.</div><div class="svc-arrow">→</div></div></div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-left rv">
+    <div class="sec-eyebrow">О салоне NOIR</div>
+    <h2 class="sec-title">Больше, чем<br><em>просто стиль</em></h2>
+    <p>NOIR — это авангардный салон красоты с командой дерзких профессионалов. Мы работаем на стыке технологий и искусства, создавая образы, которые остаются в памяти.</p>
+    <p>Наши мастера — победители международных чемпионатов, прошедшие обучение в Милане, Лондоне и Токио.</p>
+    <div class="numbers-row"><div><div class="num-big">2400+</div><div class="num-label">Клиентов</div></div><div><div class="num-big">18</div><div class="num-label">Мастеров</div></div><div><div class="num-big">97%</div><div class="num-label">Возвратов</div></div></div>
+  </div>
+  <div class="about-right rv">
+    <div class="about-cell"><div class="about-cell-bg">01</div><div class="about-cell-label">Основан</div><div class="about-cell-value">2012</div></div>
+    <div class="about-cell"><div class="about-cell-bg">02</div><div class="about-cell-label">Локация</div><div class="about-cell-value">Барановичи</div></div>
+    <div class="about-cell"><div class="about-cell-bg">03</div><div class="about-cell-label">Режим</div><div class="about-cell-value">09–21 ежедн.</div></div>
+    <div class="about-cell"><div class="about-cell-bg">04</div><div class="about-cell-label">Рейтинг</div><div class="about-cell-value">4.9 / 5.0</div></div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="sec-eyebrow rv">Наши мастера</div>
+  <h2 class="sec-title rv" style="margin-bottom:2.5rem">Команда, которой<br><em>доверяют</em></h2>
+  <div class="team-scroll">
+    <div class="team-card rv" onclick="openLightbox(0)">
+      <div class="team-photo-area"><img src="https://images.pexels.com/photos/3750717/pexels-photo-3750717.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Алина Соколова"><div class="team-overlay"></div></div>
+      <div class="team-info"><div class="team-name">Алина Соколова</div><div class="team-spec">Ведущий стилист</div></div>
+    </div>
+    <div class="team-card rv" onclick="openLightbox(1)">
+      <div class="team-photo-area"><img src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Мария Волкова"><div class="team-overlay"></div></div>
+      <div class="team-info"><div class="team-name">Мария Волкова</div><div class="team-spec">Колорист</div></div>
+    </div>
+    <div class="team-card rv" onclick="openLightbox(2)">
+      <div class="team-photo-area"><img src="https://images.pexels.com/photos/2811089/pexels-photo-2811089.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Екатерина Лебедева"><div class="team-overlay"></div></div>
+      <div class="team-info"><div class="team-name">Екатерина Лебедева</div><div class="team-spec">Визажист & Бровист</div></div>
+    </div>
+    <div class="team-card rv" onclick="openLightbox(3)">
+      <div class="team-photo-area"><img src="https://images.pexels.com/photos/3796120/pexels-photo-3796120.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ольга Петрова"><div class="team-overlay"></div></div>
+      <div class="team-info"><div class="team-name">Ольга Петрова</div><div class="team-spec">SPA-специалист</div></div>
+    </div>
+    <div class="team-card rv" onclick="openLightbox(4)">
+      <div class="team-photo-area"><img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Наталья Орлова"><div class="team-overlay"></div></div>
+      <div class="team-info"><div class="team-name">Наталья Орлова</div><div class="team-spec">Nail-мастер</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-prev" onclick="event.stopPropagation();lbNav(-1)">‹</button>
+  <button class="lb-next" onclick="event.stopPropagation();lbNav(1)">›</button>
+  <div class="lb-inner" onclick="event.stopPropagation()">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-caption"><div class="lb-name" id="lbName"></div><div class="lb-spec" id="lbSpec"></div><div class="lb-bio" id="lbBio"></div></div>
+  </div>
+</div>
+
+<section class="reviews-section">
+  <div class="sec-eyebrow rv" style="text-align:center">Отзывы</div>
+  <h2 class="sec-title rv" style="text-align:center;margin-bottom:3rem">Нам <em>доверяют</em></h2>
+  <div class="reviews-carousel">
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card">
+        <div class="review-rating">★★★★★</div>
+        <p class="review-text">«Алина создала именно тот образ, который я хотела. Дерзко, стильно, неповторимо. Это мой салон навсегда.»</p>
+        <div class="review-author">
+          <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Виктория" class="review-ava">
+          <div><div class="review-name">Виктория К.</div><div class="review-date">Март 2025</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-rating">★★★★★</div>
+        <p class="review-text">«SPA-ритуал «Золото» — это совершенно другой уровень. Ольга профессионал от бога. Вышла как будто переродилась.»</p>
+        <div class="review-author">
+          <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Марина" class="review-ava">
+          <div><div class="review-name">Марина Л.</div><div class="review-date">Февраль 2025</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-rating">★★★★★</div>
+        <p class="review-text">«Балаяж от Марии — это поэзия в цвете. Никаких компромиссов, только шедевр. Уже записалась на следующий визит.»</p>
+        <div class="review-author">
+          <img src="https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Екатерина" class="review-ava">
+          <div><div class="review-name">Екатерина Р.</div><div class="review-date">Январь 2025</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-rating">★★★★★</div>
+        <p class="review-text">«Маникюр от Натальи — произведение искусства. Тонкая работа, идеальный результат, невероятный сервис.»</p>
+        <div class="review-author">
+          <img src="https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Анастасия" class="review-ava">
+          <div><div class="review-name">Анастасия В.</div><div class="review-date">Декабрь 2024</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-nav"><button class="rv-btn" onclick="reviewNav(-1)">‹</button><div class="rv-dots" id="rvDots"></div><button class="rv-btn" onclick="reviewNav(1)">›</button></div>
+  </div>
+</section>
+
+<section class="calc-section">
+  <div class="sec-eyebrow rv" style="text-align:center">Калькулятор</div>
+  <h2 class="sec-title rv" style="text-align:center;margin-bottom:2.5rem">Рассчитайте <em>стоимость</em></h2>
+  <div class="calc-inner rv">
+    <div class="calc-services" id="calcServices">
+      <div class="calc-item" data-price="94"><input type="checkbox" id="c1"><label for="c1">Женская стрижка <span>от 94 Руб.</span></label></div><div class="calc-item" data-price="67"><input type="checkbox" id="c2"><label for="c2">Мужская стрижка <span>от 67 Руб.</span></label></div><div class="calc-item" data-price="224"><input type="checkbox" id="c3"><label for="c3">Окрашивание Balayage <span>от 224 Руб.</span></label></div><div class="calc-item" data-price="300"><input type="checkbox" id="c4"><label for="c4">Кератиновое выпрямление <span>от 300 Руб.</span></label></div><div class="calc-item" data-price="168"><input type="checkbox" id="c5"><label for="c5">Чистка лица <span>от 168 Руб.</span></label></div><div class="calc-item" data-price="131"><input type="checkbox" id="c6"><label for="c6">Дневной макияж <span>от 131 Руб.</span></label></div><div class="calc-item" data-price="67"><input type="checkbox" id="c7"><label for="c7">Маникюр <span>от 67 Руб.</span></label></div><div class="calc-item" data-price="104"><input type="checkbox" id="c8"><label for="c8">SPA-педикюр <span>от 104 Руб.</span></label></div><div class="calc-item" data-price="45"><input type="checkbox" id="c9"><label for="c9">Коррекция бровей <span>от 45 Руб.</span></label></div><div class="calc-item" data-price="142"><input type="checkbox" id="c10"><label for="c10">Расслабляющий массаж <span>от 142 Руб.</span></label></div><div class="calc-item" data-price="318"><input type="checkbox" id="c11"><label for="c11">SPA-ритуал «Золото» <span>от 318 Руб.</span></label></div><div class="calc-item" data-price="205"><input type="checkbox" id="c12"><label for="c12">Ботокс для волос <span>от 205 Руб.</span></label></div>
+    </div>
+    <div class="calc-result">
+      <div class="calc-total-label">Итого</div><div class="calc-total" id="calcTotal">0 Руб.</div><div class="calc-note">* Указана минимальная стоимость. Точная цена — при записи.</div>
+      <button class="btn-rose" style="width:100%;margin-top:1.5rem;cursor:none" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на визит</button>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="booking-left rv">
+    <div class="sec-eyebrow">Запись</div><h2 class="sec-title">Готовы к<br><em>трансформации?</em></h2>
+    <div class="live-status" id="liveStatus"><span class="live-dot"></span><span class="live-text" id="liveText">Проверяем режим...</span></div>
+    <p>Оставьте заявку — мы свяжемся в течение 15 минут и подберём удобное время.</p>
+    <div class="contact-items">
+      <div class="ci"><div class="ci-dot"></div>+375 (29) 000-00-00</div><div class="ci"><div class="ci-dot"></div>info@noir-salon.ru</div><div class="ci"><div class="ci-dot"></div>Барановичи, ул. Гагарина, 14</div><div class="ci"><div class="ci-dot"></div>Пн–Вс: 09:00 – 21:00</div>
+    </div>
+  </div>
+  <div class="booking-form rv">
+    <div class="form-grid">
+      <div class="fg"><label>Имя</label><input type="text" placeholder="Анна"></div><div class="fg"><label>Телефон</label><input type="tel" placeholder="+375 (___) ___-__-__"></div>
+      <div class="fg wide">
+        <label>Услуга</label>
+        <select><optgroup label="Волосы"><option>Женская стрижка — от 94 Руб.</option><option>Мужская стрижка — от 67 Руб.</option></optgroup><optgroup label="Лицо"><option>Чистка лица — от 168 Руб.</option></optgroup></select>
+      </div>
+      <div class="fg"><label>Дата</label><input type="date"></div><div class="fg"><label>Время</label><select><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option></select></div>
+      <div class="fg wide"><label>Пожелания</label><textarea placeholder="Расскажите о своих пожеланиях..."></textarea></div>
+      <button class="form-submit" onclick="handleSub(this)">Отправить заявку</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="#" class="logo">NOIR<sup>®</sup></a><p>Авангардный салон красоты для тех, кто не боится выделяться.</p></div>
+    <div class="footer-col"><h4>Услуги</h4><ul><li>Волосы & Стрижки</li><li>Окрашивание</li><li>Уход за лицом</li></ul></div>
+    <div class="footer-col"><h4>Салон</h4><ul><li>О нас</li><li>Команда</li><li>Отзывы</li></ul></div>
+    <div class="footer-col"><h4>Контакты</h4><ul><li>+375 (29) 000-00-00</li><li>Гагарина, 14</li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 NOIR. Все права защищены.</span><span>Политика конфиденциальности</span><span>УНП: BE8793005 * Ваницкий Иван Александрович</span></div>
+</footer>
+
+<script>
+const cur = document.getElementById('cur'); const ring = document.getElementById('curRing'); let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+function animRing(){rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing);} animRing();
+document.getElementById('hbg').onclick = () => document.getElementById('mobOverlay').classList.add('open');
+document.getElementById('mobX').onclick = () => document.getElementById('mobOverlay').classList.remove('open');
+document.querySelectorAll('.mmob').forEach(a => a.addEventListener('click', () => document.getElementById('mobOverlay').classList.remove('open')));
+document.querySelectorAll('.pill').forEach(p => { p.addEventListener('click', () => { document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active')); p.classList.add('active'); const c = p.dataset.c; document.querySelectorAll('.svc-row').forEach(r => { r.style.display = (c==='all'||r.dataset.c===c) ? 'flex' : 'none'; }); }); });
+const io = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }}); }, {threshold:.1}); document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function handleSub(btn){ btn.textContent='Заявка отправлена ✓'; btn.style.opacity='.7'; btn.disabled=true; setTimeout(()=>{ btn.textContent='Отправить заявку'; btn.style.opacity=''; btn.disabled=false; }, 3000); }
+
+const lbData = [
+  { img:'https://images.pexels.com/photos/3750717/pexels-photo-3750717.jpeg?auto=compress&cs=tinysrgb&w=600', name:'Алина Соколова', spec:'Ведущий стилист', bio:'Алина — победительница международного чемпионата Wella TrendVision 2022. Специализируется на авторских стрижках и балаяже.' },
+  { img:'https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600', name:'Мария Волкова', spec:'Колорист', bio:'Мария — мастер цвета с 8-летним стажем. Специалист по технике балаяж, омбре и цветной пигментации.' },
+  { img:'https://images.pexels.com/photos/2811089/pexels-photo-2811089.jpeg?auto=compress&cs=tinysrgb&w=600', name:'Екатерина Лебедева', spec:'Визажист & Бровист', bio:'Екатерина — визажист с дипломом Токийской академии красоты. Работала на показах мод в Париже и Милане.' },
+  { img:'https://images.pexels.com/photos/3796120/pexels-photo-3796120.jpeg?auto=compress&cs=tinysrgb&w=600', name:'Ольга Петрова', spec:'SPA-специалист', bio:'Ольга — эксперт по SPA-терапии и массажу. Прошла обучение в Таиланде и Бали.' },
+  { img:'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=600', name:'Наталья Орлова', spec:'Nail-мастер', bio:'Наталья — чемпион республиканских соревнований по nail-art. Владеет техниками акрила, геля и полигеля.' }
+];
+let lbIdx = 0;
+function openLightbox(idx) { lbIdx = idx; renderLb(); document.getElementById('lightbox').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+function lbNav(dir) { lbIdx = (lbIdx + dir + lbData.length) % lbData.length; renderLb(); }
+function renderLb() { const d = lbData[lbIdx]; document.getElementById('lbImg').src = d.img; document.getElementById('lbName').textContent = d.name; document.getElementById('lbSpec').textContent = d.spec; document.getElementById('lbBio').textContent = d.bio; }
+document.addEventListener('keydown', e => { if (!document.getElementById('lightbox').classList.contains('open')) return; if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') lbNav(-1); if (e.key === 'ArrowRight') lbNav(1); });
+
+const track = document.getElementById('reviewsTrack'); const cards = track.querySelectorAll('.review-card'); const dotsEl = document.getElementById('rvDots');
+let rvCurrent = 0; let rvVisible = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+function buildDots() { dotsEl.innerHTML = ''; const total = Math.ceil(cards.length / rvVisible); for (let i=0; i<total; i++) { const d = document.createElement('div'); d.className = 'rv-dot' + (i===rvCurrent?' active':''); d.onclick = () => { rvCurrent=i; renderCarousel(); }; dotsEl.appendChild(d); } }
+function renderCarousel() { const w = track.parentElement.offsetWidth; const cardW = (w - (rvVisible-1)*24) / rvVisible; cards.forEach(c => { c.style.flex=`0 0 ${cardW}px`; c.style.minWidth=`${cardW}px`; }); track.style.transform = `translateX(-${rvCurrent*(cardW+24)*rvVisible}px)`; dotsEl.querySelectorAll('.rv-dot').forEach((d,i)=>d.classList.toggle('active',i===rvCurrent)); }
+function reviewNav(dir) { const total = Math.ceil(cards.length / rvVisible); rvCurrent = (rvCurrent + dir + total) % total; renderCarousel(); }
+window.addEventListener('resize', () => { rvVisible = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3; rvCurrent = 0; buildDots(); renderCarousel(); });
+buildDots(); renderCarousel();
+document.querySelectorAll('.calc-item input').forEach(cb => { cb.addEventListener('change', updateTotal); });
+function updateTotal() { let sum = 0; document.querySelectorAll('.calc-item input:checked').forEach(cb => { sum += parseInt(cb.closest('.calc-item').dataset.price); }); document.getElementById('calcTotal').textContent = sum > 0 ? sum + ' Руб.' : '0 Руб.'; }
+function updateLiveStatus() { const h = new Date().getHours(); const dot = document.querySelector('.live-dot'); const txt = document.getElementById('liveText'); if (!dot || !txt) return; if (h >= 9 && h < 21) { dot.className = 'live-dot open'; txt.textContent = 'Сейчас открыто · до 21:00'; txt.style.color = '#22c55e'; } else { dot.className = 'live-dot closed'; txt.textContent = 'Сейчас закрыто · ' + (h < 9 ? `откроемся в 09:00` : `откроемся завтра в 09:00`); txt.style.color = ''; } }
+updateLiveStatus(); setInterval(updateLiveStatus, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#231f1a;--ink-mid:#3d3730;--ink-soft:#7a6f65;
+  --petal:#f7f0e6;--petal-warm:#ede2d0;--petal-aged:#d8c9b4;
+  --sakura:#c9897a;--sakura-light:#e0b3a8;--sakura-pale:#f2ddd8;
+  --gold:#b8974a;--gold-light:#d4b87a;
+  --moss:#6e7a5e;--mist:#b5a898;--stone:#928680;
+  --charcoal:#1a1713;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--petal);color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+nav{background:rgba(247,240,230,0.97);border-bottom:1px solid var(--petal-aged);padding:0 7%;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100}
+.nav-logo{font-size:1.35rem;font-weight:300;letter-spacing:0.08em;color:var(--ink)}
+.nav-logo em{font-style:italic;color:var(--sakura)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--sakura)}
+.nav-btn{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--charcoal);color:var(--petal);border:none;padding:11px 26px;cursor:pointer;transition:background 0.3s}
+.nav-btn:hover{background:var(--sakura)}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--petal)}
+.hero-bg-kanji{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:clamp(120px,20vw,240px);font-weight:200;color:rgba(201,137,122,0.09);line-height:1;writing-mode:vertical-rl;letter-spacing:-0.05em;pointer-events:none;font-family:Georgia,serif}
+.hero-line{position:absolute;left:7%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--petal-aged) 25%,var(--petal-aged) 75%,transparent);opacity:0.6}
+.hero-content{position:relative;padding:100px 6% 100px 13%;max-width:680px}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:2rem}
+.eyebrow-line{width:36px;height:1px;background:var(--sakura)}
+.eyebrow span{font-size:11px;letter-spacing:0.32em;color:var(--sakura);text-transform:uppercase;font-family:Georgia,serif}
+h1{font-size:clamp(3rem,6.5vw,5.8rem);font-weight:300;line-height:1.08;letter-spacing:-0.02em;color:var(--ink);margin-bottom:1.2rem}
+h1 em{font-style:italic;color:var(--sakura)}
+.hero-sub{font-size:1.2rem;font-weight:300;color:var(--ink-soft);font-style:italic;margin-bottom:0.5rem}
+.hero-city{font-size:11px;letter-spacing:0.28em;color:var(--stone);text-transform:uppercase;margin-bottom:3rem;font-family:Georgia,serif}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-dark{padding:15px 40px;background:var(--charcoal);color:var(--petal);font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:0.12em;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.3s,transform 0.2s}
+.btn-dark:hover{background:var(--sakura);transform:translateY(-2px)}
+.btn-outline{padding:15px 40px;background:transparent;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:0.12em;border:1px solid var(--petal-aged);cursor:pointer;text-decoration:none;display:inline-block;transition:border-color 0.3s,color 0.3s}
+.btn-outline:hover{border-color:var(--sakura);color:var(--sakura)}
+
+.divider{display:flex;align-items:center;gap:20px;padding:0 7%;margin:0}
+.div-line{flex:1;height:1px;background:var(--petal-aged)}
+.div-petal{width:6px;height:6px;border-radius:50%;background:var(--sakura-light)}
+
+section{padding:80px 7%}
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.sec-label-line{width:28px;height:1px;background:var(--sakura)}
+.sec-label span{font-size:11px;letter-spacing:0.3em;color:var(--sakura);text-transform:uppercase;font-family:Georgia,serif}
+.sec-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.15;color:var(--ink);margin-bottom:0.8rem}
+.sec-title em{font-style:italic;color:var(--sakura)}
+.sec-desc{font-size:1.05rem;color:var(--ink-soft);font-style:italic;font-weight:300;max-width:520px;margin-bottom:3rem}
+
+.services-tabs{display:flex;gap:0;margin-bottom:2px;flex-wrap:wrap}
+.tab-btn{font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;padding:12px 22px;background:var(--petal-warm);color:var(--stone);border:1px solid var(--petal-aged);border-bottom:none;cursor:pointer;transition:all 0.2s;margin-right:-1px;position:relative}
+.tab-btn.active{background:var(--petal);color:var(--sakura);border-color:var(--petal-aged);z-index:1}
+.tab-btn:hover:not(.active){color:var(--ink-mid)}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--petal-aged);border:1px solid var(--petal-aged)}
+.svc-card{background:var(--petal);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background 0.3s}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--sakura);transform:scaleX(0);transition:transform 0.4s ease;transform-origin:left}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-card:hover{background:var(--sakura-pale)}
+.svc-badge{position:absolute;top:1rem;right:1rem;background:var(--charcoal);color:var(--petal);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;padding:3px 9px;font-family:Georgia,serif}
+.svc-badge.gold{background:var(--gold)}
+.svc-num{font-size:1.8rem;font-weight:300;color:var(--petal-aged);font-family:Georgia,serif;margin-bottom:0.6rem;line-height:1}
+.svc-name{font-size:1.2rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem}
+.svc-desc{font-size:0.9rem;color:var(--ink-soft);font-style:italic;line-height:1.6;margin-bottom:1rem}
+.svc-price{font-size:1.3rem;color:var(--sakura);font-weight:300;letter-spacing:0.04em}
+.svc-price small{font-size:0.75rem;color:var(--stone);margin-left:3px}
+
+.cat-panel{display:none}
+.cat-panel.active{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--petal-aged);border:1px solid var(--petal-aged)}
+
+.masters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--petal-aged);border:1px solid var(--petal-aged)}
+.master-card{background:var(--petal);padding:2rem 1.5rem;text-align:center}
+.master-avatar{width:72px;height:72px;border-radius:50%;border:1px solid var(--petal-aged);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;color:var(--sakura-light);background:var(--petal-warm);font-family:Georgia,serif}
+.master-name{font-size:1.1rem;font-weight:400;color:var(--ink);margin-bottom:0.3rem}
+.master-spec{font-size:0.85rem;color:var(--stone);font-style:italic}
+
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}
+.why-item{text-align:center}
+.why-kanji{font-size:2.8rem;font-weight:300;color:var(--petal-aged);line-height:1;margin-bottom:0.6rem;font-family:Georgia,serif}
+.why-title{font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.3rem}
+.why-text{font-size:0.88rem;color:var(--ink-soft);font-style:italic;line-height:1.6}
+
+.booking-section{background:var(--petal-warm);border-top:1px solid var(--petal-aged);border-bottom:1px solid var(--petal-aged)}
+.booking-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start}
+.bk-info h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;line-height:1.2;color:var(--ink);margin-bottom:1rem}
+.bk-info h2 em{font-style:italic;color:var(--sakura)}
+.bk-info p{font-size:0.98rem;color:var(--ink-soft);font-style:italic;line-height:1.7;margin-bottom:2rem}
+.bk-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem}
+.bk-icon{width:28px;height:28px;border:1px solid var(--petal-aged);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sakura)}
+.bk-text strong{display:block;font-size:0.9rem;font-weight:400;color:var(--ink);margin-bottom:1px}
+.bk-text span{font-size:0.85rem;color:var(--ink-soft);font-style:italic}
+
+.form-wrap{background:var(--petal);border:1px solid var(--petal-aged);padding:2.5rem}
+.form-title{font-size:1.45rem;font-weight:300;color:var(--ink);margin-bottom:0.2rem}
+.form-sub{font-size:0.82rem;color:var(--stone);font-style:italic;margin-bottom:2rem}
+.f-label{display:block;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--stone);margin-bottom:5px;font-family:Georgia,serif}
+.f-input,.f-select,.f-textarea{width:100%;padding:11px 13px;background:var(--petal-warm);border:1px solid var(--petal-aged);color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:1rem;outline:none;border-radius:0;appearance:none;transition:border-color 0.2s}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--sakura)}
+.f-textarea{resize:vertical;min-height:75px;line-height:1.5}
+.f-group{margin-bottom:1.2rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-submit{width:100%;padding:15px;background:var(--charcoal);color:var(--petal);font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;margin-top:0.4rem;transition:background 0.3s}
+.f-submit:hover{background:var(--sakura)}
+.f-note{font-size:0.73rem;color:var(--stone);font-style:italic;text-align:center;margin-top:0.8rem;line-height:1.5}
+.success-wrap{display:none;text-align:center;padding:2.5rem 1rem}
+.success-wrap h3{font-size:1.6rem;font-weight:300;color:var(--moss);margin-bottom:0.6rem}
+.success-wrap p{font-size:0.95rem;color:var(--ink-soft);font-style:italic;line-height:1.6}
+
+footer{background:var(--charcoal);color:rgba(247,240,230,0.65);padding:60px 7% 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.f-logo{font-size:1.5rem;font-weight:300;color:var(--petal);margin-bottom:0.8rem;letter-spacing:0.06em}
+.f-logo em{font-style:italic;color:var(--sakura-light)}
+.f-tagline{font-size:0.85rem;font-style:italic;line-height:1.6;margin-bottom:1.2rem;color:rgba(247,240,230,0.5)}
+.f-unp{font-size:0.72rem;letter-spacing:0.12em;color:rgba(247,240,230,0.28);font-family:Georgia,serif}
+.f-col h4{font-size:0.72rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--petal);margin-bottom:1rem;font-family:Georgia,serif;font-weight:300}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.f-col ul li,.f-col a{font-size:0.88rem;color:rgba(247,240,230,0.5);text-decoration:none;transition:color 0.2s;line-height:1.4}
+.f-col a:hover{color:var(--sakura-light)}
+.footer-bottom{border-top:1px solid rgba(247,240,230,0.1);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:0.73rem;color:rgba(247,240,230,0.28)}
+.wabi-deco{font-family:Georgia,serif;font-size:1.6rem;color:rgba(247,240,230,0.1)}
+
+.petal-row{display:flex;justify-content:center;align-items:center;gap:10px;padding:1.5rem 0;opacity:0.4}
+.p-dot{background:var(--sakura-light);border-radius:50%}
+
+@media(max-width:700px){
+  .booking-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .f-row{grid-template-columns:1fr}
+  .hero-bg-kanji{display:none}
+  .nav-links{display:none}
+  .hero-content{padding:80px 5%}
+  section{padding:60px 5%}
+}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<nav>
+  <div class="nav-logo"><em>Hana</em> Beauty</div>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#masters">Мастера</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться</button>
+</nav>
+
+<section class="hero" style="padding:0">
+  <div class="hero-bg-kanji">美容</div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Премиум-салон · Барановичи</span>
+    </div>
+    <h1>Красота<br>в <em>несовершенстве</em></h1>
+    <p class="hero-sub">Где ритуал ухода становится медитацией</p>
+    <p class="hero-city">Барановичи · Бизнес-класс</p>
+    <div class="cta-row">
+      <button class="btn-dark" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться на визит</button>
+      <a href="#services" class="btn-outline">Смотреть услуги</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="div-line"></div><div class="p-dot" style="width:5px;height:5px"></div><div class="div-line"></div></div>
+
+<section id="services">
+  <div class="sec-label"><div class="sec-label-line"></div><span>Услуги</span></div>
+  <h2 class="sec-title">Каждый визит —<br><em>отдельный ритуал</em></h2>
+  <p class="sec-desc">Деликатный уход, выверенный до последней детали. Для тех, кто понимает разницу.</p>
+
+  <div class="services-tabs" id="tabs">
+    <button class="tab-btn active" onclick="switchTab('volosy',this)">Волосы</button>
+    <button class="tab-btn" onclick="switchTab('litso',this)">Уход за лицом</button>
+    <button class="tab-btn" onclick="switchTab('nails',this)">Ногти</button>
+    <button class="tab-btn" onclick="switchTab('brows',this)">Брови и ресницы</button>
+    <button class="tab-btn" onclick="switchTab('telo',this)">Тело</button>
+    <button class="tab-btn" onclick="switchTab('makeup',this)">Макияж</button>
+  </div>
+
+  <div class="cat-panel active" id="cat-volosy">
+    <div class="svc-card">
+      <div class="svc-num">一</div>
+      <div class="svc-name">Стрижка женская</div>
+      <p class="svc-desc">Авторская стрижка с учётом типа лица и структуры волос. Укладка в подарок.</p>
+      <div class="svc-price">от 35 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">二</div>
+      <div class="svc-name">Окрашивание</div>
+      <p class="svc-desc">Одно- и многотональное окрашивание. Европейская профессиональная косметика.</p>
+      <div class="svc-price">от 70 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge gold">Хит</div>
+      <div class="svc-num">三</div>
+      <div class="svc-name">Мелирование / балаяж</div>
+      <p class="svc-desc">Техники освещления для живого, естественного результата. Тёплые и холодные оттенки.</p>
+      <div class="svc-price">от 100 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">四</div>
+      <div class="svc-name">Кератиновое выпрямление</div>
+      <p class="svc-desc">Глубокое восстановление структуры. Гладкость и блеск на 3–5 месяцев.</p>
+      <div class="svc-price">от 150 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">五</div>
+      <div class="svc-name">Лечение волос</div>
+      <p class="svc-desc">Ботокс, нанопластика, восстанавливающие процедуры для слабых и повреждённых волос.</p>
+      <div class="svc-price">от 80 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge">Премиум</div>
+      <div class="svc-num">六</div>
+      <div class="svc-name">Свадебная причёска</div>
+      <p class="svc-desc">Подбор образа, репетиция, финальное воплощение. С выездом — по запросу.</p>
+      <div class="svc-price">от 120 BYN</div>
+    </div>
+  </div>
+
+  <div class="cat-panel" id="cat-litso">
+    <div class="svc-card">
+      <div class="svc-num">一</div>
+      <div class="svc-name">Классическая чистка</div>
+      <p class="svc-desc">Мягкое очищение, пилинг, тонизирование. Кожа дышит и сияет.</p>
+      <div class="svc-price">от 55 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge gold">Хит</div>
+      <div class="svc-num">二</div>
+      <div class="svc-name">Японский массаж лица</div>
+      <p class="svc-desc">Асахи и техники шиацу. Лифтинг-эффект, расслабление и свежесть после первого сеанса.</p>
+      <div class="svc-price">от 75 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">三</div>
+      <div class="svc-name">Биоревитализация</div>
+      <p class="svc-desc">Глубокое увлажнение гиалуроновой кислотой. Видимый результат уже через 48 часов.</p>
+      <div class="svc-price">от 140 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">四</div>
+      <div class="svc-name">Микродермабразия</div>
+      <p class="svc-desc">Аппаратное шлифование. Убираем пигментацию, расширенные поры, следы усталости.</p>
+      <div class="svc-price">от 90 BYN</div>
+    </div>
+  </div>
+
+  <div class="cat-panel" id="cat-nails">
+    <div class="svc-card">
+      <div class="svc-num">一</div>
+      <div class="svc-name">Маникюр классический</div>
+      <p class="svc-desc">Уход за ногтями и кутикулой, покрытие гель-лаком. До 3 недель стойкости.</p>
+      <div class="svc-price">от 30 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge gold">Хит</div>
+      <div class="svc-num">二</div>
+      <div class="svc-name">Аппаратный маникюр</div>
+      <p class="svc-desc">Деликатная обработка без травмирования. Идеально для чувствительной кожи.</p>
+      <div class="svc-price">от 40 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">三</div>
+      <div class="svc-name">Педикюр</div>
+      <p class="svc-desc">Комплексный уход за стопами, удаление ороговений, расслабляющий массаж.</p>
+      <div class="svc-price">от 50 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge">Премиум</div>
+      <div class="svc-num">四</div>
+      <div class="svc-name">Наращивание ногтей</div>
+      <p class="svc-desc">Гель или акрил. Форма и длина по желанию. Укрепление с дизайном включено.</p>
+      <div class="svc-price">от 70 BYN</div>
+    </div>
+  </div>
+
+  <div class="cat-panel" id="cat-brows">
+    <div class="svc-card">
+      <div class="svc-num">一</div>
+      <div class="svc-name">Коррекция бровей</div>
+      <p class="svc-desc">Моделирование формы, окрашивание хной или краской. Чёткость и выразительность.</p>
+      <div class="svc-price">от 18 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge gold">Хит</div>
+      <div class="svc-num">二</div>
+      <div class="svc-name">Ламинирование бровей</div>
+      <p class="svc-desc">Укладка и фиксация волосков. Эффект ухоженных бровей на 6–8 недель.</p>
+      <div class="svc-price">от 45 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">三</div>
+      <div class="svc-name">Наращивание ресниц</div>
+      <p class="svc-desc">Классика, 2D, 3D и объём. Натуральные материалы, безопасный клей.</p>
+      <div class="svc-price">от 60 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">四</div>
+      <div class="svc-name">Биозавивка ресниц</div>
+      <p class="svc-desc">Стойкий изгиб без щипцов. Взгляд открытый и выразительный до 6 недель.</p>
+      <div class="svc-price">от 50 BYN</div>
+    </div>
+  </div>
+
+  <div class="cat-panel" id="cat-telo">
+    <div class="svc-card">
+      <div class="svc-num">一</div>
+      <div class="svc-name">Обёртывание</div>
+      <p class="svc-desc">Водорослевые, шоколадные и грязевые обёртывания. Детокс и увлажнение кожи.</p>
+      <div class="svc-price">от 70 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge gold">Хит</div>
+      <div class="svc-num">二</div>
+      <div class="svc-name">Массаж расслабляющий</div>
+      <p class="svc-desc">Шведский или балийский. 60 минут тишины и полного восстановления.</p>
+      <div class="svc-price">от 65 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">三</div>
+      <div class="svc-name">Антицеллюлитный массаж</div>
+      <p class="svc-desc">Интенсивная проработка проблемных зон. Курс от 5 сеансов для заметного результата.</p>
+      <div class="svc-price">от 55 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge">Премиум</div>
+      <div class="svc-num">四</div>
+      <div class="svc-name">SPA-ритуал для тела</div>
+      <p class="svc-desc">Скраб + маска + массаж + уход. 90 минут полного погружения.</p>
+      <div class="svc-price">от 130 BYN</div>
+    </div>
+  </div>
+
+  <div class="cat-panel" id="cat-makeup">
+    <div class="svc-card">
+      <div class="svc-num">一</div>
+      <div class="svc-name">Дневной макияж</div>
+      <p class="svc-desc">Лёгкий, свежий образ для офиса или прогулки. Нюдовые и натуральные техники.</p>
+      <div class="svc-price">от 35 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge gold">Хит</div>
+      <div class="svc-num">二</div>
+      <div class="svc-name">Вечерний макияж</div>
+      <p class="svc-desc">Выразительный образ для особого события. Стойкость до 12 часов.</p>
+      <div class="svc-price">от 60 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-badge">Премиум</div>
+      <div class="svc-num">三</div>
+      <div class="svc-name">Свадебный макияж</div>
+      <p class="svc-desc">Пробный и финальный образ. С выездом к клиенту — по запросу.</p>
+      <div class="svc-price">от 100 BYN</div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">四</div>
+      <div class="svc-name">Обучение макияжу</div>
+      <p class="svc-desc">Индивидуальный мастер-класс. Научим работать со своей внешностью уверенно.</p>
+      <div class="svc-price">от 80 BYN</div>
+    </div>
+  </div>
+</section>
+
+<div class="petal-row">
+  <div class="p-dot" style="width:5px;height:5px"></div>
+  <div class="p-dot" style="width:4px;height:4px;margin-top:3px"></div>
+  <div class="p-dot" style="width:7px;height:7px"></div>
+  <div class="p-dot" style="width:4px;height:4px;margin-top:2px"></div>
+  <div class="p-dot" style="width:5px;height:5px;margin-top:1px"></div>
+</div>
+
+<section id="masters" style="background:var(--petal-warm);border-top:1px solid var(--petal-aged)">
+  <div class="sec-label"><div class="sec-label-line"></div><span>Мастера</span></div>
+  <h2 class="sec-title">Руки, которым <em>доверяют</em></h2>
+  <div class="masters-grid" style="margin-top:2rem">
+    <div class="master-card">
+      <div class="master-avatar">桜</div>
+      <div class="master-name">Анна С.</div>
+      <div class="master-spec">Стилист-колорист, 9 лет</div>
+    </div>
+    <div class="master-card">
+      <div class="master-avatar">花</div>
+      <div class="master-name">Мария К.</div>
+      <div class="master-spec">Мастер ногтевого сервиса, 7 лет</div>
+    </div>
+    <div class="master-card">
+      <div class="master-avatar">月</div>
+      <div class="master-name">Екатерина Л.</div>
+      <div class="master-spec">Косметолог-эстетист, 11 лет</div>
+    </div>
+    <div class="master-card">
+      <div class="master-avatar">美</div>
+      <div class="master-name">Ольга Р.</div>
+      <div class="master-spec">Визажист, броу-мастер, 6 лет</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-label"><div class="sec-label-line"></div><span>Философия</span></div>
+  <h2 class="sec-title">Ваби-саби в <em>красоте</em></h2>
+  <div class="why-grid" style="margin-top:2.5rem">
+    <div class="why-item">
+      <div class="why-kanji">間</div>
+      <div class="why-title">Пространство и тишина</div>
+      <p class="why-text">Никакой спешки. Ваш визит — это время только для вас.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-kanji">技</div>
+      <div class="why-title">Мастерство</div>
+      <p class="why-text">Опытные специалисты, профессиональные материалы, постоянное развитие.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-kanji">誠</div>
+      <div class="why-title">Честность</div>
+      <p class="why-text">Прозрачные цены, честные рекомендации, никаких лишних услуг.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-kanji">美</div>
+      <div class="why-title">Настоящая красота</div>
+      <p class="why-text">Мы подчёркиваем вашу индивидуальность, а не скрываем её.</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking-section" id="booking">
+  <div class="booking-wrap">
+    <div class="bk-info">
+      <div class="sec-label" style="margin-bottom:1.5rem"><div class="sec-label-line"></div><span>Запись</span></div>
+      <h2>Выберите время —<br><em>мы подготовимся</em></h2>
+      <p>Заявка — и мы свяжемся в течение 15 минут. Подберём мастера под ваш запрос и назначим удобное время.</p>
+      <div class="bk-detail">
+        <div class="bk-icon">◎</div>
+        <div class="bk-text"><strong>Адрес</strong><span>г. Барановичи, ул. [Адрес], д. [N]</span></div>
+      </div>
+      <div class="bk-detail">
+        <div class="bk-icon">◷</div>
+        <div class="bk-text"><strong>Режим работы</strong><span>Пн–Вс: 9:00 — 20:00, без выходных</span></div>
+      </div>
+      <div class="bk-detail">
+        <div class="bk-icon">☎</div>
+        <div class="bk-text"><strong>Телефон</strong><span>+375 XX XXX-XX-XX</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="form-wrap" id="form-wrap">
+        <div class="form-title">Онлайн-запись</div>
+        <div class="form-sub">Ответим в течение 15 минут</div>
+        <div class="f-group"><label class="f-label">Имя</label><input class="f-input" id="f-name" type="text" placeholder="Как к вам обращаться"></div>
+        <div class="f-group"><label class="f-label">Телефон</label><input class="f-input" id="f-phone" type="tel" placeholder="+375"></div>
+        <div class="f-row">
+          <div class="f-group" style="margin-bottom:0"><label class="f-label">Дата</label><input class="f-input" id="f-date" type="date"></div>
+          <div class="f-group" style="margin-bottom:0"><label class="f-label">Время</label>
+            <select class="f-select" id="f-time">
+              <option value="">— выбрать —</option>
+              <option>09:00</option><option>10:00</option><option>11:00</option>
+              <option>12:00</option><option>13:00</option><option>14:00</option>
+              <option>15:00</option><option>16:00</option><option>17:00</option>
+              <option>18:00</option><option>19:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group" style="margin-top:1.2rem"><label class="f-label">Услуга</label>
+          <select class="f-select" id="f-service">
+            <option value="">— выбрать категорию —</option>
+            <optgroup label="Волосы"><option>Стрижка женская</option><option>Окрашивание</option><option>Мелирование / балаяж</option><option>Кератиновое выпрямление</option><option>Лечение волос</option><option>Свадебная причёска</option></optgroup>
+            <optgroup label="Уход за лицом"><option>Классическая чистка лица</option><option>Японский массаж лица</option><option>Биоревитализация</option><option>Микродермабразия</option></optgroup>
+            <optgroup label="Ногти"><option>Маникюр классический</option><option>Аппаратный маникюр</option><option>Педикюр</option><option>Наращивание ногтей</option></optgroup>
+            <optgroup label="Брови и ресницы"><option>Коррекция бровей</option><option>Ламинирование бровей</option><option>Наращивание ресниц</option><option>Биозавивка ресниц</option></optgroup>
+            <optgroup label="Тело"><option>Обёртывание</option><option>Массаж расслабляющий</option><option>Антицеллюлитный массаж</option><option>SPA-ритуал для тела</option></optgroup>
+            <optgroup label="Макияж"><option>Дневной макияж</option><option>Вечерний макияж</option><option>Свадебный макияж</option><option>Обучение макияжу</option></optgroup>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-label">Мастер (необязательно)</label>
+          <select class="f-select" id="f-master">
+            <option value="">— любой доступный —</option>
+            <option>Анна С. — стилист-колорист</option>
+            <option>Мария К. — ногтевой сервис</option>
+            <option>Екатерина Л. — косметолог</option>
+            <option>Ольга Р. — визажист, броу</option>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-label">Пожелания</label><textarea class="f-textarea" id="f-note" placeholder="Особые пожелания или вопросы…"></textarea></div>
+        <button class="f-submit" onclick="submitForm()">Отправить заявку</button>
+        <p class="f-note">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных</p>
+      </div>
+      <div class="success-wrap" id="success-wrap">
+        <div style="font-size:2rem;color:var(--sakura);margin-bottom:0.8rem;font-family:Georgia,serif">花</div>
+        <h3>Заявка принята</h3>
+        <p>Мы перезвоним вам в течение 15 минут<br>для подтверждения записи.<br>Ждём вас в Hana Beauty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo"><em>Hana</em> Beauty</div>
+      <p class="f-tagline">Премиум-салон красоты в Барановичах.<br>Где уход превращается в искусство.</p>
+      <div class="f-unp">УНП: BЕ8793005</div>
+    </div>
+    <div class="f-col">
+      <h4>Услуги</h4>
+      <ul>
+        <li>Волосы и стрижки</li>
+        <li>Уход за лицом</li>
+        <li>Маникюр и педикюр</li>
+        <li>Брови и ресницы</li>
+        <li>Массаж и SPA</li>
+        <li>Макияж</li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Контакты</h4>
+      <ul>
+        <li>г. Барановичи</li>
+        <li><a href="tel:+375XXXXXXXXX">+375 XX XXX-XX-XX</a></li>
+        <li><a href="mailto:info@hanabeauty.by">info@hanabeauty.by</a></li>
+        <li>Пн–Вс: 9:00–20:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Hana Beauty Барановичи · Все права защищены</p>
+    <div class="wabi-deco">侘寂</div>
+  </div>
+</footer>
+
+<script>
+function switchTab(cat, el) {
+  document.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('cat-' + cat).classList.add('active');
+  el.classList.add('active');
+}
+
+function submitForm() {
+  var name = document.getElementById('f-name').value.trim();
+  var phone = document.getElementById('f-phone').value.trim();
+  var date = document.getElementById('f-date').value;
+  var service = document.getElementById('f-service').value;
+  if (!name || !phone || !date || !service) {
+    alert('Пожалуйста, заполните: имя, телефон, дату и услугу.');
+    return;
+  }
+  document.getElementById('form-wrap').style.display = 'none';
+  document.getElementById('success-wrap').style.display = 'block';
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+
+var d = document.getElementById('f-date');
+if (d) {
+  var t = new Date();
+  d.min = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+}
+</script>

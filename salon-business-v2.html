@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Салон красоты — Барановичи | Профессиональный уход</title>
+<meta name="description" content="Салон красоты в Барановичах. Сложное окрашивание, аппаратная косметология, маникюр, брови. Запись онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cr:#FAF7F2; --bg:#EDE0D4; --bg2:#D9C8B4;
+  --tc:#C05840; --tc-d:#9A4430; --tc-l:#D4896E;
+  --dk:#271610; --md:#6B4A3A; --lt:#9B7060;
+  --rs:#D4A89A; --cb:#F0E6DA; --wh:#FFFFFF;
+  --ff-ed:'Cormorant Garamond',serif;
+  --ff-bd:'DM Sans',sans-serif;
+  --r-s:8px; --r-m:16px; --r-l:28px; --r-x:100px;
+  --sh-s:0 2px 16px rgba(39,22,16,.08);
+  --sh-m:0 8px 40px rgba(39,22,16,.13);
+  --sh-l:0 24px 80px rgba(39,22,16,.18);
+  --tr:.38s cubic-bezier(.4,0,.2,1)
+}
+html{scroll-behavior:smooth}
+body{background:var(--cr);color:var(--dk);font-family:var(--ff-bd);font-size:16px;line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+
+/* ─────────────────────────────────────────
+   BUSINESS TIER BADGE — top utility bar
+───────────────────────────────────────── */
+.util-bar{
+  background:var(--tc);color:var(--wh);
+  text-align:center;padding:9px 24px;
+  font-size:12px;letter-spacing:.08em;
+  display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap
+}
+.util-bar a{color:var(--wh);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.hdr{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;
+  background:rgba(250,247,242,.94);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(192,88,64,.12);
+  transition:padding var(--tr),box-shadow var(--tr)
+}
+.hdr.up{padding:11px 24px;box-shadow:var(--sh-s)}
+.logo{font-family:var(--ff-ed);font-size:21px;font-weight:300;letter-spacing:.1em;color:var(--dk);text-decoration:none}
+.logo b{color:var(--tc);font-weight:400}
+.logo sup{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--lt);vertical-align:super;margin-left:4px}
+.hdr-nav{display:none;list-style:none;gap:24px}
+.hdr-nav a{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--md);text-decoration:none;transition:color var(--tr)}
+.hdr-nav a:hover{color:var(--tc)}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.ph{font-size:13px;font-weight:500;color:var(--dk);text-decoration:none;display:none;transition:color var(--tr)}
+.ph:hover{color:var(--tc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-bd);font-size:13px;font-weight:500;letter-spacing:.04em;text-decoration:none;cursor:pointer;border:none;border-radius:var(--r-x);padding:11px 22px;transition:all var(--tr)}
+.btn-t{background:var(--tc);color:var(--wh)}
+.btn-t:hover{background:var(--tc-d);transform:translateY(-1px);box-shadow:0 8px 28px rgba(192,88,64,.36)}
+.btn-g{background:transparent;color:var(--dk);border:1.5px solid var(--bg2)}
+.btn-g:hover{border-color:var(--tc);color:var(--tc)}
+.btn-wh{background:var(--wh);color:var(--tc);border:1.5px solid var(--wh)}
+.btn-wh:hover{background:transparent;color:var(--wh)}
+
+/* ─────────────────────────────────────────
+   MOBILE BAR
+───────────────────────────────────────── */
+.mob-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:190;
+  padding:10px 16px;display:flex;gap:10px;
+  background:rgba(250,247,242,.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--bg)
+}
+.mob-bar .btn-t{flex:1;padding:14px}
+.mob-ph{background:var(--cb);border:none;border-radius:var(--r-x);padding:14px 18px;font-size:20px;line-height:1;cursor:pointer;transition:background var(--tr)}
+.mob-ph:hover{background:var(--bg)}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero{position:relative;min-height:100svh;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:110px 24px 96px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(145deg,#E5CCBA 0%,#C8845E 38%,#A85438 68%,#C08862 100%);animation:bgPulse 14s ease-in-out infinite alternate}
+@keyframes bgPulse{
+  0%{background:linear-gradient(145deg,#E5CCBA 0%,#C8845E 38%,#A85438 68%,#C08862 100%)}
+  40%{background:linear-gradient(168deg,#ECCFC0 0%,#C07050 42%,#944030 70%,#C08460 100%)}
+  100%{background:linear-gradient(128deg,#DBBFAA 0%,#B86848 40%,#A05040 72%,#D09870 100%)}
+}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(39,22,16,.2) 0%,rgba(39,22,16,.55) 100%)}
+.hero-gr{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:300px}
+.hero-deco{position:absolute;right:-120px;top:10%;width:500px;height:500px;border-radius:50%;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.hero-deco::before{content:'';position:absolute;inset:40px;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.hero-cnt{position:relative;z-index:2;max-width:700px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rs);margin-bottom:28px;padding:7px 18px;border:1px solid rgba(212,168,154,.35);border-radius:var(--r-x)}
+.hero-badge::before{content:'✦';font-size:9px}
+.hero h1{font-family:var(--ff-ed);font-size:clamp(46px,10vw,88px);font-weight:300;line-height:1.04;color:var(--wh);letter-spacing:-.025em;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--rs)}
+.hero-sub{font-size:clamp(14px,2.2vw,17px);color:rgba(255,255,255,.8);font-weight:300;line-height:1.75;margin-bottom:44px;max-width:500px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-ctas .btn{padding:15px 32px;font-size:14px}
+.hero-ctas .btn-g{border-color:rgba(255,255,255,.36);color:var(--wh)}
+.hero-ctas .btn-g:hover{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);color:var(--wh)}
+.hero-stats{position:absolute;right:24px;bottom:88px;z-index:2;display:none;flex-direction:column;gap:18px;text-align:right}
+.stat-n{font-family:var(--ff-ed);font-size:34px;font-weight:300;color:var(--wh);line-height:1}
+.stat-l{font-size:10px;color:rgba(255,255,255,.58);letter-spacing:.12em;text-transform:uppercase}
+.hero-sc{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.sc-line{width:1px;height:36px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);animation:scPulse 2.2s ease-in-out infinite}
+@keyframes scPulse{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(.6);opacity:1}}
+
+/* ─────────────────────────────────────────
+   SECTION COMMONS
+───────────────────────────────────────── */
+section{padding:80px 24px}
+.s-tag{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tc);margin-bottom:14px}
+.s-title{font-family:var(--ff-ed);font-size:clamp(36px,6.5vw,68px);font-weight:300;line-height:1.08;letter-spacing:-.02em;color:var(--dk);margin-bottom:48px}
+.s-title em{font-style:italic;color:var(--tc)}
+
+/* ─────────────────────────────────────────
+   SEO LANDING PAGES (Services deep-dive)
+───────────────────────────────────────── */
+.seo-nav{
+  display:flex;gap:10px;flex-wrap:wrap;
+  padding:20px 24px;background:var(--bg);
+  border-bottom:1px solid var(--bg2);
+  position:sticky;top:61px;z-index:100
+}
+.seo-tab{
+  padding:8px 20px;border-radius:var(--r-x);
+  border:1.5px solid var(--bg2);background:transparent;
+  font-family:var(--ff-bd);font-size:12px;font-weight:500;
+  color:var(--md);cursor:pointer;letter-spacing:.04em;
+  transition:all var(--tr);text-decoration:none;display:inline-block
+}
+.seo-tab.on,.seo-tab:hover{background:var(--tc);border-color:var(--tc);color:var(--wh)}
+
+.seo-page{display:none;animation:fadeUp .4s ease}
+.seo-page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* SEO Landing Hero strip */
+.seo-hero{
+  background:var(--dk);padding:60px 24px 48px;
+  display:grid;grid-template-columns:1fr;gap:32px
+}
+.seo-hero-txt .s-tag{color:var(--rs)}
+.seo-hero-txt h2{
+  font-family:var(--ff-ed);font-size:clamp(34px,6vw,60px);
+  font-weight:300;color:var(--wh);line-height:1.08;
+  letter-spacing:-.02em;margin-bottom:20px
+}
+.seo-hero-txt h2 em{font-style:italic;color:var(--rs)}
+.seo-hero-txt p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.8;max-width:560px}
+.seo-hero-txt .btn-t{margin-top:28px}
+
+.seo-feats{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+.seo-feat{
+  background:rgba(255,255,255,.06);border-radius:var(--r-m);
+  padding:20px 18px;border:1px solid rgba(255,255,255,.09)
+}
+.seo-feat-ico{font-size:24px;margin-bottom:10px}
+.seo-feat h4{
+  font-family:var(--ff-ed);font-size:19px;font-weight:400;
+  color:var(--wh);margin-bottom:5px
+}
+.seo-feat p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6}
+
+/* SEO content body */
+.seo-body{background:var(--cr);padding:48px 24px}
+.seo-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.seo-card{
+  background:var(--cb);border-radius:var(--r-m);
+  padding:24px;border-left:3px solid var(--tc)
+}
+.seo-card h4{font-family:var(--ff-ed);font-size:22px;font-weight:400;color:var(--dk);margin-bottom:8px}
+.seo-card p{font-size:14px;color:var(--md);line-height:1.7}
+.seo-card .price-tag{
+  margin-top:14px;display:inline-flex;align-items:baseline;gap:4px
+}
+.seo-card .p-from{font-size:11px;text-transform:uppercase;color:var(--lt)}
+.seo-card .p-val{font-family:var(--ff-ed);font-size:30px;font-weight:400;color:var(--tc)}
+.seo-card .p-cur{font-size:13px;color:var(--lt)}
+
+/* FAQ accordion */
+.faq{margin-top:32px}
+.faq h3{font-family:var(--ff-ed);font-size:28px;font-weight:300;color:var(--dk);margin-bottom:20px}
+.faq-item{border-bottom:1px solid var(--bg2);overflow:hidden}
+.faq-q{
+  width:100%;padding:16px 0;text-align:left;
+  background:none;border:none;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-family:var(--ff-bd);font-size:15px;font-weight:500;color:var(--dk);
+  transition:color var(--tr)
+}
+.faq-q:hover{color:var(--tc)}
+.faq-arr{font-size:18px;color:var(--tc);transition:transform var(--tr);flex-shrink:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 0 16px;font-size:14px;color:var(--md);line-height:1.75}
+.faq-item.open .faq-arr{transform:rotate(180deg)}
+.faq-item.open .faq-a{max-height:300px}
+
+/* ─────────────────────────────────────────
+   DYNAMIC PRICE LIST WITH GRADES
+───────────────────────────────────────── */
+.prices{background:var(--bg)}
+
+.grade-tabs{
+  display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap
+}
+.grade-tab{
+  padding:9px 20px;border-radius:var(--r-x);
+  border:1.5px solid var(--bg2);background:transparent;
+  font-family:var(--ff-bd);font-size:12px;font-weight:500;
+  color:var(--md);cursor:pointer;transition:all var(--tr)
+}
+.grade-tab.on{background:var(--tc);border-color:var(--tc);color:var(--wh)}
+.grade-note{
+  font-size:12px;color:var(--lt);margin-bottom:28px;
+  font-style:italic
+}
+
+.p-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.p-fil{
+  padding:7px 16px;border-radius:var(--r-x);
+  border:1.5px solid var(--bg2);background:transparent;
+  font-family:var(--ff-bd);font-size:12px;color:var(--md);cursor:pointer;
+  transition:all var(--tr)
+}
+.p-fil.on,.p-fil:hover{background:var(--md);border-color:var(--md);color:var(--wh)}
+
+.price-table{width:100%;border-collapse:collapse;background:var(--cr);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--sh-s)}
+.price-table thead th{
+  padding:12px 16px;text-align:left;
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--lt);background:var(--cb);font-weight:500
+}
+.price-table thead th:last-child{text-align:right}
+.price-table tbody tr{border-bottom:1px solid var(--bg);transition:background var(--tr)}
+.price-table tbody tr:hover{background:var(--cb)}
+.price-table tbody tr:last-child{border-bottom:none}
+.price-table td{padding:14px 16px;font-size:14px;color:var(--dk);vertical-align:middle}
+.price-table td:last-child{text-align:right;white-space:nowrap}
+.p-name{font-weight:500}
+.p-sub{font-size:11px;color:var(--lt);margin-top:2px}
+.p-time{font-size:12px;color:var(--lt)}
+.p-val{
+  font-family:var(--ff-ed);font-size:22px;
+  font-weight:400;color:var(--tc)
+}
+.p-range{font-size:11px;color:var(--lt)}
+.p-note{display:inline-block;font-size:10px;padding:3px 8px;background:rgba(192,88,64,.1);border-radius:var(--r-x);color:var(--tc);margin-top:4px}
+
+/* ─────────────────────────────────────────
+   SERVICES (basic list)
+───────────────────────────────────────── */
+.services{background:var(--cr)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.tab{padding:9px 18px;border-radius:var(--r-x);border:1.5px solid var(--bg2);background:transparent;font-family:var(--ff-bd);font-size:12px;font-weight:500;color:var(--md);cursor:pointer;transition:all var(--tr)}
+.tab.on,.tab:hover{background:var(--tc);border-color:var(--tc);color:var(--wh)}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.svc{background:var(--cb);border-radius:var(--r-m);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1.5px solid transparent;transition:all var(--tr)}
+.svc:hover{border-color:var(--rs);transform:translateY(-2px);box-shadow:var(--sh-s)}
+.svc-name{font-family:var(--ff-ed);font-size:21px;font-weight:400;color:var(--dk);margin-bottom:6px}
+.svc-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.svc-t{font-size:12px;color:var(--lt)}
+.svc-note-sm{font-size:11px;color:var(--lt);font-style:italic}
+.svc-p{text-align:right;flex-shrink:0}
+.svc-from{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--lt)}
+.svc-val{font-family:var(--ff-ed);font-size:28px;font-weight:400;color:var(--tc);line-height:1}
+.svc-cur{font-size:14px}
+
+/* ─────────────────────────────────────────
+   QUIZ — Lead capture
+───────────────────────────────────────── */
+.quiz-sec{
+  background:linear-gradient(148deg,var(--dk) 0%,#3C1E12 100%);
+  position:relative;overflow:hidden
+}
+.quiz-sec::before{
+  content:'';position:absolute;right:-100px;top:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,88,64,.18) 0%,transparent 70%);
+  pointer-events:none
+}
+.quiz-sec .s-tag{color:var(--rs)}
+.quiz-sec .s-title{color:var(--wh)}
+
+.quiz-wrap{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-l);padding:32px 24px;
+  max-width:620px;margin:0 auto;
+  backdrop-filter:blur(4px)
+}
+
+.quiz-progress{
+  display:flex;gap:6px;margin-bottom:28px
+}
+.qp-dot{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .3s}
+.qp-dot.done{background:var(--tc)}
+.qp-dot.on{background:var(--rs)}
+
+.quiz-panel{display:none;animation:fadeUp .35s ease}
+.quiz-panel.on{display:block}
+
+.quiz-q{
+  font-family:var(--ff-ed);font-size:clamp(22px,4vw,30px);
+  font-weight:300;color:var(--wh);line-height:1.25;margin-bottom:8px
+}
+.quiz-sub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:24px}
+
+.quiz-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.qopt{
+  padding:14px 20px;border-radius:var(--r-m);
+  border:1.5px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.75);
+  font-family:var(--ff-bd);font-size:14px;
+  cursor:pointer;text-align:left;
+  transition:all var(--tr)
+}
+.qopt:hover{border-color:var(--rs);background:rgba(212,168,154,.12);color:var(--wh)}
+.qopt.sel{border-color:var(--tc);background:rgba(192,88,64,.2);color:var(--wh);font-weight:500}
+
+.quiz-nav{display:flex;gap:10px;margin-top:4px}
+.quiz-nav .btn{flex:1;padding:13px}
+.btn-ghost{
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);
+  border:1.5px solid rgba(255,255,255,.15)
+}
+.btn-ghost:hover{background:rgba(255,255,255,.15);color:var(--wh)}
+
+/* Quiz contact capture */
+.quiz-contact .qf{margin-bottom:16px}
+.quiz-contact label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:7px}
+.quiz-contact input{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.15);
+  border-radius:var(--r-m);
+  font-family:var(--ff-bd);font-size:14px;color:var(--wh);
+  outline:none;transition:border-color var(--tr)
+}
+.quiz-contact input::placeholder{color:rgba(255,255,255,.3)}
+.quiz-contact input:focus{border-color:var(--rs)}
+
+/* Quiz result */
+.quiz-result{display:none;text-align:center;animation:fadeUp .4s ease}
+.quiz-result.on{display:block}
+.qr-icon{font-size:48px;margin-bottom:16px}
+.qr-title{font-family:var(--ff-ed);font-size:32px;font-weight:300;color:var(--wh);margin-bottom:10px}
+.qr-text{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:24px}
+.qr-recs{
+  display:flex;flex-direction:column;gap:10px;
+  margin-bottom:24px;text-align:left
+}
+.qr-rec{
+  background:rgba(255,255,255,.07);border-radius:var(--r-m);
+  padding:16px 18px;border-left:2px solid var(--tc)
+}
+.qr-rec h5{font-size:14px;font-weight:500;color:var(--wh);margin-bottom:3px}
+.qr-rec p{font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ─────────────────────────────────────────
+   TEAM
+───────────────────────────────────────── */
+.team{background:var(--bg)}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tm{border-radius:var(--r-l);overflow:hidden;background:var(--cr);transition:all var(--tr)}
+.tm:hover{transform:translateY(-5px);box-shadow:var(--sh-m)}
+.tm-ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.tm-init{font-family:var(--ff-ed);font-size:52px;font-weight:300;color:rgba(255,255,255,.7);user-select:none}
+.tm:nth-child(1) .tm-ph{background:linear-gradient(168deg,#C07060 0%,#88402C 100%)}
+.tm:nth-child(2) .tm-ph{background:linear-gradient(168deg,#CCA078 0%,#905840 100%)}
+.tm:nth-child(3) .tm-ph{background:linear-gradient(168deg,#B07058 0%,#7C3C28 100%)}
+.tm:nth-child(4) .tm-ph{background:linear-gradient(168deg,#C89870 0%,#986040 100%)}
+.tm-badge{position:absolute;bottom:0;left:0;right:0;padding:20px 14px 10px;background:linear-gradient(to top,rgba(39,22,16,.65),transparent);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.tm-info{padding:16px 18px 20px}
+.tm-name{font-family:var(--ff-ed);font-size:20px;font-weight:400;color:var(--dk);margin-bottom:3px}
+.tm-role{font-size:11px;color:var(--tc);letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.tm-exp{font-size:12px;color:var(--lt)}
+.tm-exp strong{color:var(--dk);font-weight:500}
+.tm-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tm-tag{font-size:10px;padding:4px 10px;background:var(--bg);border-radius:var(--r-x);color:var(--md)}
+/* Grade badge on team card */
+.tm-grade{
+  display:inline-block;font-size:9px;padding:3px 10px;
+  border-radius:var(--r-x);margin-top:8px;
+  background:var(--tc);color:var(--wh);letter-spacing:.08em;text-transform:uppercase
+}
+.grade-jr{background:#9B7060}
+.grade-md{background:var(--lt)}
+.grade-sr{background:var(--tc)}
+.grade-ad{background:var(--tc-d)}
+
+/* ─────────────────────────────────────────
+   LOOKBOOK
+───────────────────────────────────────── */
+.lookbook{background:var(--dk);padding:80px 24px}
+.lookbook .s-tag{color:var(--rs)}
+.lookbook .s-title{color:var(--wh)}
+.lb-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:auto;gap:10px}
+.lb-item{border-radius:var(--r-m);overflow:hidden;position:relative;cursor:pointer}
+.lb-item:nth-child(1){grid-row:span 2}
+.lb-ph{width:100%;display:flex;align-items:center;justify-content:center;font-family:var(--ff-ed);font-size:13px;font-style:italic;color:rgba(255,255,255,.4)}
+.lb-item:nth-child(1) .lb-ph{aspect-ratio:auto;min-height:320px;height:100%}
+.lb-item:not(:nth-child(1)) .lb-ph{aspect-ratio:1}
+.lb-1{background:linear-gradient(148deg,#C07060,#7A3820)}
+.lb-2{background:linear-gradient(148deg,#CCA070,#8C5030)}
+.lb-3{background:linear-gradient(148deg,#B06848,#703018)}
+.lb-4{background:linear-gradient(148deg,#986858,#684028)}
+.lb-5{background:linear-gradient(148deg,#BC8868,#8A5038)}
+.lb-ov{position:absolute;inset:0;background:rgba(39,22,16,0);display:flex;align-items:flex-end;padding:18px;transition:background var(--tr)}
+.lb-item:hover .lb-ov{background:rgba(39,22,16,.62)}
+.lb-info{opacity:0;transform:translateY(10px);transition:all var(--tr)}
+.lb-item:hover .lb-info{opacity:1;transform:translateY(0)}
+.lb-work{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--rs);margin-bottom:3px}
+.lb-master{font-family:var(--ff-ed);font-size:17px;font-weight:400;color:var(--wh)}
+
+/* ─────────────────────────────────────────
+   REVIEWS
+───────────────────────────────────────── */
+.reviews{background:var(--cr)}
+.rv-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:20px}
+.rv-hdr .s-title{margin-bottom:0}
+.rating-box{text-align:right}
+.r-num{font-family:var(--ff-ed);font-size:60px;font-weight:300;color:var(--tc);line-height:1}
+.r-stars{font-size:18px;letter-spacing:3px;color:var(--tc)}
+.r-src{font-size:12px;color:var(--lt);margin-top:4px}
+.rv-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.rv{background:var(--cb);border-radius:var(--r-m);padding:24px;border:1.5px solid transparent;transition:all var(--tr)}
+.rv:hover{border-color:var(--rs);box-shadow:var(--sh-s)}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.rv-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--ff-ed);font-size:19px;color:var(--wh);flex-shrink:0}
+.av1{background:linear-gradient(135deg,#C07060,#883C28)}
+.av2{background:linear-gradient(135deg,#CCA070,#8C5030)}
+.av3{background:linear-gradient(135deg,#B06848,#703018)}
+.rv-who .name{font-weight:500;font-size:14px;color:var(--dk)}
+.rv-who .dt{font-size:11px;color:var(--lt)}
+.rv-stars{margin-left:auto;color:var(--tc);font-size:13px;letter-spacing:2px}
+.rv-text{font-size:14px;line-height:1.75;color:var(--md);font-style:italic}
+
+/* ─────────────────────────────────────────
+   GIFT CERTIFICATES — E-commerce Lite
+───────────────────────────────────────── */
+.cert-sec{
+  background:var(--bg);
+  position:relative;overflow:hidden
+}
+.cert-sec::after{
+  content:'';position:absolute;left:-80px;bottom:-80px;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,88,64,.12) 0%,transparent 70%);
+  pointer-events:none
+}
+
+.cert-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:40px;align-items:start
+}
+
+/* Certificate visual */
+.cert-preview{
+  background:linear-gradient(135deg,#271610 0%,#5C2810 50%,#8A3820 100%);
+  border-radius:var(--r-l);padding:36px 32px;
+  position:relative;overflow:hidden;min-height:220px
+}
+.cert-preview::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,168,154,.18) 0%,transparent 65%)
+}
+.cert-preview::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");
+  background-size:200px;pointer-events:none
+}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;margin-bottom:32px}
+.cv-logo{font-family:var(--ff-ed);font-size:18px;font-weight:300;color:rgba(255,255,255,.85);letter-spacing:.1em}
+.cv-logo b{color:var(--rs);font-weight:400}
+.cv-badge{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:var(--r-x)}
+.cv-amount{
+  font-family:var(--ff-ed);font-size:clamp(44px,8vw,72px);
+  font-weight:300;color:var(--wh);line-height:1;
+  letter-spacing:-.03em;position:relative;z-index:2;margin-bottom:20px
+}
+.cv-amount span{font-size:.45em;color:var(--rs)}
+.cv-bot{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2}
+.cv-to{font-size:12px;color:rgba(255,255,255,.45)}
+.cv-to strong{display:block;font-size:15px;color:rgba(255,255,255,.8);font-weight:400;font-family:var(--ff-ed);font-style:italic}
+.cv-valid{font-size:11px;color:rgba(255,255,255,.4);text-align:right}
+
+/* Cert form */
+.cert-form{background:var(--cr);border-radius:var(--r-l);padding:32px 24px;box-shadow:var(--sh-m)}
+.cert-form h3{font-family:var(--ff-ed);font-size:28px;font-weight:300;color:var(--dk);margin-bottom:24px}
+.amount-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.amt{
+  padding:13px 8px;border-radius:var(--r-m);
+  border:1.5px solid var(--bg2);background:transparent;
+  font-family:var(--ff-bd);font-size:14px;font-weight:500;
+  color:var(--md);cursor:pointer;text-align:center;
+  transition:all var(--tr)
+}
+.amt:hover{border-color:var(--tc);color:var(--tc)}
+.amt.sel{background:var(--tc);border-color:var(--tc);color:var(--wh)}
+.amt-custom{
+  width:100%;padding:13px 16px;margin-top:4px;
+  background:var(--cb);border:1.5px solid transparent;
+  border-radius:var(--r-m);font-family:var(--ff-bd);
+  font-size:14px;color:var(--dk);outline:none;
+  transition:border-color var(--tr)
+}
+.amt-custom:focus{border-color:var(--tc)}
+.cf{margin-bottom:16px}
+.cf label{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--md);margin-bottom:7px}
+.cf input,.cf textarea{
+  width:100%;padding:13px 16px;
+  background:var(--cb);border:1.5px solid transparent;
+  border-radius:var(--r-m);font-family:var(--ff-bd);
+  font-size:14px;color:var(--dk);outline:none;
+  transition:border-color var(--tr),box-shadow var(--tr)
+}
+.cf input:focus,.cf textarea:focus{border-color:var(--tc);box-shadow:0 0 0 3px rgba(192,88,64,.1)}
+.cf textarea{resize:vertical;min-height:76px}
+.cert-total{
+  background:var(--cb);border-radius:var(--r-m);
+  padding:16px 20px;display:flex;justify-content:space-between;
+  align-items:center;margin:16px 0
+}
+.cert-total span{font-size:14px;color:var(--md)}
+.cert-total strong{font-family:var(--ff-ed);font-size:26px;font-weight:400;color:var(--tc)}
+.cert-pay-btn{width:100%;padding:15px;text-align:center;font-size:15px}
+
+/* Cert success modal */
+.cert-ok{
+  display:none;
+  background:var(--cr);border-radius:var(--r-l);
+  padding:40px 24px;box-shadow:var(--sh-l);
+  text-align:center
+}
+.cert-ok.on{display:block;animation:fadeUp .4s ease}
+.co-icon{font-size:48px;margin-bottom:16px}
+.co-title{font-family:var(--ff-ed);font-size:32px;font-weight:300;color:var(--dk);margin-bottom:8px}
+.co-text{font-size:14px;color:var(--md);margin-bottom:24px}
+.co-code{
+  background:var(--bg);border-radius:var(--r-m);
+  padding:18px 24px;display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:24px
+}
+.co-code span{font-family:'Courier New',monospace;font-size:18px;font-weight:600;color:var(--tc-d);letter-spacing:.1em}
+.co-copy{
+  background:var(--tc);color:var(--wh);border:none;
+  border-radius:var(--r-x);padding:8px 16px;
+  font-size:12px;cursor:pointer;transition:background var(--tr)
+}
+.co-copy:hover{background:var(--tc-d)}
+
+/* ─────────────────────────────────────────
+   BOOKING FORM (same as Basic, inherited)
+───────────────────────────────────────── */
+.booking{background:var(--cr)}
+.bk-wrap{background:var(--cb);border-radius:var(--r-l);padding:36px 24px;box-shadow:var(--sh-m);max-width:740px;margin:0 auto}
+.bk-steps{display:flex;align-items:center;margin-bottom:36px}
+.bk-step{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--lt);transition:color var(--tr);white-space:nowrap}
+.bk-step span{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--lt);font-size:12px;font-weight:600;transition:all var(--tr)}
+.bk-step.on{color:var(--tc)}
+.bk-step.on span{background:var(--tc);color:var(--wh)}
+.bk-step.done{color:var(--tc-d)}
+.bk-step.done span{background:var(--tc-d);color:var(--wh)}
+.bk-sep{flex:1;height:1px;background:var(--bg2);margin:0 10px}
+.bk-panel.hidden,.bk-success.hidden{display:none}
+.bk-field{margin-bottom:20px}
+.bk-field label{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--md);margin-bottom:8px}
+.bk-field input,.bk-field select,.bk-field textarea{width:100%;padding:13px 16px;background:var(--cr);border:1.5px solid transparent;border-radius:var(--r-m);font-family:var(--ff-bd);font-size:14px;color:var(--dk);outline:none;transition:border-color var(--tr),box-shadow var(--tr);-webkit-appearance:none;appearance:none}
+.bk-field input:focus,.bk-field select:focus,.bk-field textarea:focus{border-color:var(--tc);box-shadow:0 0 0 3px rgba(192,88,64,.1)}
+.bk-field textarea{resize:vertical;min-height:88px}
+.bk-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239B7060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px;cursor:pointer}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.ts{padding:10px 4px;border-radius:var(--r-s);border:1.5px solid var(--bg2);background:var(--cr);font-family:var(--ff-bd);font-size:13px;color:var(--md);cursor:pointer;transition:all var(--tr)}
+.ts:hover:not(.busy){border-color:var(--tc);color:var(--tc)}
+.ts.sel{background:var(--tc);border-color:var(--tc);color:var(--wh);font-weight:500}
+.ts.busy{background:var(--bg);color:var(--bg2);cursor:not-allowed;opacity:.55;text-decoration:line-through}
+.bk-nav{display:flex;gap:12px;margin-top:8px}
+.bk-nav .btn{flex:1;padding:13px;text-align:center}
+.bk-full{width:100%;padding:14px;text-align:center;margin-top:4px}
+.bk-success{text-align:center;padding:16px 0}
+.ok-icon{width:68px;height:68px;border-radius:50%;background:var(--tc);color:var(--wh);font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.bk-success h3{font-family:var(--ff-ed);font-size:34px;font-weight:300;color:var(--dk);margin-bottom:8px}
+.bk-success>p{font-size:14px;color:var(--md);margin-bottom:24px}
+.ok-summary{background:var(--bg);border-radius:var(--r-m);padding:20px 24px;text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.ok-row{font-size:14px;color:var(--md)}
+.ok-row b{color:var(--dk);font-weight:500;margin-right:4px}
+.gs-note{margin-top:28px;padding:16px 20px;background:rgba(192,88,64,.08);border-radius:var(--r-m);border-left:3px solid var(--tc);font-size:12px;color:var(--md);line-height:1.75}
+.gs-note strong{color:var(--tc-d)}
+.gs-note code{font-family:'Courier New',monospace;font-size:11px;background:var(--bg2);padding:2px 6px;border-radius:4px;color:var(--tc-d)}
+
+/* ─────────────────────────────────────────
+   MAP
+───────────────────────────────────────── */
+.map-sec{background:var(--dk);padding:0;overflow:hidden}
+.map-inner{display:grid;grid-template-columns:1fr;min-height:480px}
+.map-info{padding:60px 24px}
+.map-sec .s-tag{color:var(--rs)}
+.map-sec .s-title{color:var(--wh);margin-bottom:28px}
+.map-details{display:flex;flex-direction:column;gap:20px}
+.map-detail{display:flex;gap:14px;align-items:flex-start}
+.md-ico{font-size:20px;flex-shrink:0;line-height:1.4}
+.map-detail strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--rs);margin-bottom:4px}
+.map-detail p,.map-detail a{font-size:14px;color:rgba(255,255,255,.62);line-height:1.65;text-decoration:none;transition:color var(--tr)}
+.map-detail a:hover{color:var(--wh)}
+.map-frame{min-height:300px;position:relative;overflow:hidden}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.3) saturate(.85) contrast(.95)}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{background:var(--dk);padding:64px 24px 100px}
+.ft-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:40px}
+.ft-logo{font-family:var(--ff-ed);font-size:24px;font-weight:300;letter-spacing:.1em;color:var(--wh);text-decoration:none;display:block;margin-bottom:14px}
+.ft-logo b{color:var(--tc-l);font-weight:400}
+.ft-desc{font-size:14px;color:rgba(255,255,255,.56);line-height:1.7;max-width:280px}
+.ft-social{display:flex;gap:10px;margin-top:24px}
+.sc{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.5);text-decoration:none;transition:all var(--tr)}
+.sc:hover{background:var(--tc);border-color:var(--tc);color:var(--wh)}
+.ft-h{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--rs);margin-bottom:16px}
+.ft-ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-ul a{font-size:14px;color:rgba(255,255,255,.52);text-decoration:none;transition:color var(--tr)}
+.ft-ul a:hover{color:var(--wh)}
+.ft-bot{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ft-bot p{font-size:12px;color:rgba(255,255,255,.3)}
+.canc-link{font-size:12px;color:var(--rs);text-decoration:underline;text-underline-offset:3px}
+
+/* ─────────────────────────────────────────
+   SCROLL ANIMATION
+───────────────────────────────────────── */
+.fu{opacity:0;transform:translateY(30px);transition:opacity .72s cubic-bezier(.4,0,.2,1),transform .72s cubic-bezier(.4,0,.2,1)}
+.fu.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ─────────────────────────────────────────
+   DESKTOP BREAKPOINTS
+───────────────────────────────────────── */
+@media(min-width:768px){
+  section{padding:100px 52px}
+  footer{padding:80px 52px 80px}
+  .hdr{padding:18px 52px}
+  .hdr.up{padding:12px 52px}
+  .hdr-nav{display:flex}
+  .ph{display:block}
+  .mob-bar{display:none}
+  .hero{padding:110px 52px 100px}
+  .hero-stats{display:flex;right:52px}
+  .seo-nav{padding:20px 52px}
+  .seo-hero{padding:80px 52px 64px;grid-template-columns:1fr 1fr;gap:52px}
+  .seo-body{padding:64px 52px}
+  .seo-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(4,1fr)}
+  .lb-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .rv-grid{grid-template-columns:repeat(3,1fr)}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .map-inner{grid-template-columns:1fr 1fr;min-height:520px}
+  .map-info{padding:80px 52px}
+  .map-frame{min-height:auto}
+  .ft-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+  .time-grid{grid-template-columns:repeat(5,1fr)}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(min-width:1200px){
+  section{padding:120px 88px}
+  .hdr{padding:20px 88px}
+  .hdr.up{padding:13px 88px}
+  .hero{padding:120px 88px 100px}
+  .hero-stats{right:88px}
+  .seo-nav{padding:20px 88px}
+  .seo-hero{padding:100px 88px 80px}
+  .seo-body{padding:80px 88px}
+  footer{padding:100px 88px 100px}
+  .map-info{padding:100px 88px}
+}
+
+/* Shake animation */
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ─────────────────────────────────────────
+   AI CHATBOT CONCIERGE
+───────────────────────────────────────── */
+.chat-bubble{
+  position:fixed;bottom:90px;right:20px;z-index:300;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px
+}
+@media(min-width:768px){.chat-bubble{bottom:28px;right:28px}}
+.chat-open-btn{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--tc);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 32px rgba(192,88,64,.45);
+  transition:all var(--tr);position:relative
+}
+.chat-open-btn:hover{background:var(--tc-d);transform:scale(1.07)}
+.chat-open-btn svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-notif{
+  position:absolute;top:-4px;right:-4px;
+  width:18px;height:18px;border-radius:50%;
+  background:#E8413A;border:2px solid var(--cr);
+  font-size:10px;font-weight:700;color:#fff;
+  display:flex;align-items:center;justify-content:center
+}
+.chat-hint{
+  background:var(--dk);color:var(--wh);
+  font-size:12px;padding:8px 14px;border-radius:20px;
+  white-space:nowrap;box-shadow:var(--sh-m);
+  animation:fadeUp .4s ease
+}
+.chat-window{
+  width:360px;max-width:calc(100vw - 32px);
+  background:var(--cr);border-radius:var(--r-l);
+  box-shadow:var(--sh-l);overflow:hidden;
+  display:none;flex-direction:column;
+  max-height:calc(100svh - 140px);
+  animation:fadeUp .3s ease
+}
+.chat-window.open{display:flex}
+.chat-hdr{
+  background:linear-gradient(135deg,var(--tc) 0%,var(--tc-d) 100%);
+  padding:16px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0
+}
+.chat-av{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0
+}
+.chat-hdr-txt{flex:1}
+.chat-hdr-name{font-family:var(--ff-ed);font-size:17px;font-weight:400;color:#fff}
+.chat-hdr-status{font-size:11px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:5px}
+.chat-hdr-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ADE80;flex-shrink:0}
+.chat-close{background:none;border:none;color:rgba(255,255,255,.65);font-size:20px;cursor:pointer;padding:4px;transition:color var(--tr)}
+.chat-close:hover{color:#fff}
+.chat-msgs{
+  flex:1;overflow-y:auto;padding:18px 16px;
+  display:flex;flex-direction:column;gap:12px;
+  scroll-behavior:smooth
+}
+.msg{display:flex;gap:8px;align-items:flex-end;animation:fadeUp .25s ease}
+.msg.bot{flex-direction:row}
+.msg.usr{flex-direction:row-reverse}
+.msg-av{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--tc);color:#fff;
+  font-size:11px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0
+}
+.msg-bbl{
+  max-width:80%;padding:10px 14px;border-radius:18px;
+  font-size:13px;line-height:1.55
+}
+.msg.bot .msg-bbl{
+  background:var(--cb);color:var(--dk);
+  border-bottom-left-radius:4px
+}
+.msg.usr .msg-bbl{
+  background:var(--tc);color:#fff;
+  border-bottom-right-radius:4px
+}
+.chat-quick{
+  padding:10px 14px 6px;display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;
+  border-top:1px solid var(--bg)
+}
+.qbtn{
+  padding:6px 12px;border-radius:var(--r-x);
+  border:1.5px solid var(--bg2);background:transparent;
+  font-family:var(--ff-bd);font-size:11px;color:var(--md);
+  cursor:pointer;transition:all var(--tr)
+}
+.qbtn:hover{border-color:var(--tc);color:var(--tc);background:rgba(192,88,64,.06)}
+.chat-inp{
+  padding:12px 14px 14px;display:flex;gap:8px;flex-shrink:0;
+  border-top:1px solid var(--bg)
+}
+.chat-inp input{
+  flex:1;padding:10px 14px;
+  background:var(--cb);border:1.5px solid transparent;
+  border-radius:var(--r-x);font-family:var(--ff-bd);
+  font-size:13px;color:var(--dk);outline:none;
+  transition:border-color var(--tr)
+}
+.chat-inp input:focus{border-color:var(--tc)}
+.chat-send{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--tc);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all var(--tr)
+}
+.chat-send:hover{background:var(--tc-d)}
+.chat-send svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.typing-dots{display:flex;gap:4px;padding:4px 0}
+.typing-dots span{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--lt);animation:dot .9s ease-in-out infinite
+}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+
+/* ─────────────────────────────────────────
+   BNPL — Buy Now Pay Later
+───────────────────────────────────────── */
+.bnpl-sec{background:var(--bg)}
+.bnpl-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:768px){.bnpl-grid{grid-template-columns:1fr 1fr;gap:32px;align-items:start}}
+.bnpl-cards{display:flex;flex-direction:column;gap:14px}
+.bnpl-card{
+  background:var(--cr);border-radius:var(--r-m);
+  padding:22px 24px;border:2px solid transparent;
+  cursor:pointer;transition:all var(--tr);position:relative;overflow:hidden
+}
+.bnpl-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--tc);opacity:0;transition:opacity var(--tr)}
+.bnpl-card.sel,.bnpl-card:hover{border-color:var(--rs);box-shadow:var(--sh-s)}
+.bnpl-card.sel::before{opacity:1}
+.bnpl-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.bnpl-name{font-family:var(--ff-ed);font-size:20px;font-weight:400;color:var(--dk)}
+.bnpl-badge{font-size:10px;padding:4px 10px;border-radius:var(--r-x);background:rgba(192,88,64,.1);color:var(--tc);font-weight:500;letter-spacing:.04em}
+.bnpl-badge.green{background:rgba(74,222,128,.12);color:#16a34a}
+.bnpl-desc{font-size:13px;color:var(--md);line-height:1.6;margin-bottom:12px}
+.bnpl-parts{display:flex;gap:8px;flex-wrap:wrap}
+.bnpl-part{
+  flex:1;min-width:72px;text-align:center;
+  background:var(--bg);border-radius:var(--r-s);
+  padding:10px 8px
+}
+.bp-num{font-family:var(--ff-ed);font-size:20px;font-weight:400;color:var(--tc);line-height:1}
+.bp-label{font-size:10px;color:var(--lt);margin-top:2px}
+
+.bnpl-calc{background:var(--cr);border-radius:var(--r-l);padding:28px 24px;box-shadow:var(--sh-m)}
+.bnpl-calc h3{font-family:var(--ff-ed);font-size:26px;font-weight:300;color:var(--dk);margin-bottom:20px}
+.bc-field{margin-bottom:16px}
+.bc-field label{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--md);margin-bottom:8px}
+.bc-field select,.bc-field input{
+  width:100%;padding:12px 16px;
+  background:var(--cb);border:1.5px solid transparent;
+  border-radius:var(--r-m);font-family:var(--ff-bd);
+  font-size:14px;color:var(--dk);outline:none;
+  transition:border-color var(--tr);
+  -webkit-appearance:none;appearance:none
+}
+.bc-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239B7060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+.bc-field select:focus,.bc-field input:focus{border-color:var(--tc)}
+.bnpl-result{
+  background:linear-gradient(135deg,var(--dk) 0%,#3C1E12 100%);
+  border-radius:var(--r-m);padding:20px;margin:20px 0;
+  display:none
+}
+.bnpl-result.show{display:block;animation:fadeUp .3s ease}
+.br-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.br-row:last-child{margin-bottom:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.br-label{font-size:12px;color:rgba(255,255,255,.55)}
+.br-val{font-family:var(--ff-ed);font-size:18px;font-weight:400;color:var(--wh)}
+.br-val.accent{color:var(--rs);font-size:22px}
+.bnpl-apply-btn{width:100%;padding:14px;text-align:center;font-size:14px}
+
+/* ─────────────────────────────────────────
+   SUBSCRIPTION / CLUB
+───────────────────────────────────────── */
+.sub-sec{background:linear-gradient(148deg,var(--dk) 0%,#3C1E12 100%);position:relative;overflow:hidden}
+.sub-sec::before{content:'';position:absolute;left:-100px;bottom:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(192,88,64,.15) 0%,transparent 70%);pointer-events:none}
+.sub-sec .s-tag{color:var(--rs)}
+.sub-sec .s-title{color:var(--wh)}
+.sub-plans{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:48px}
+@media(min-width:768px){.sub-plans{grid-template-columns:repeat(3,1fr)}}
+.sub-plan{
+  background:rgba(255,255,255,.06);border-radius:var(--r-l);
+  padding:28px 24px;border:1.5px solid rgba(255,255,255,.1);
+  position:relative;transition:all var(--tr);cursor:default
+}
+.sub-plan:hover{border-color:rgba(212,168,154,.4);transform:translateY(-3px);box-shadow:0 16px 48px rgba(39,22,16,.4)}
+.sub-plan.popular{border-color:var(--tc);background:rgba(192,88,64,.12)}
+.sub-pop-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--tc);color:#fff;font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 16px;border-radius:var(--r-x);white-space:nowrap
+}
+.sub-icon{font-size:32px;margin-bottom:14px}
+.sub-plan-name{font-family:var(--ff-ed);font-size:24px;font-weight:400;color:var(--wh);margin-bottom:4px}
+.sub-plan-tag{font-size:11px;color:var(--rs);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.sub-price{margin-bottom:18px}
+.sub-price-val{font-family:var(--ff-ed);font-size:42px;font-weight:300;color:var(--wh);line-height:1}
+.sub-price-cur{font-size:16px;color:rgba(255,255,255,.5);margin-left:2px}
+.sub-price-per{font-size:12px;color:rgba(255,255,255,.4);display:block;margin-top:2px}
+.sub-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.sub-feats li{font-size:13px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:8px}
+.sub-feats li::before{content:'✓';color:var(--tc-l);font-weight:600;flex-shrink:0}
+.sub-feats li.dim{color:rgba(255,255,255,.3)}
+.sub-feats li.dim::before{content:'—';color:rgba(255,255,255,.2)}
+.sub-btn{
+  width:100%;padding:13px;border-radius:var(--r-x);
+  border:1.5px solid rgba(255,255,255,.25);
+  background:transparent;color:rgba(255,255,255,.8);
+  font-family:var(--ff-bd);font-size:13px;font-weight:500;
+  cursor:pointer;transition:all var(--tr)
+}
+.sub-plan.popular .sub-btn{background:var(--tc);border-color:var(--tc);color:#fff}
+.sub-btn:hover{background:var(--tc);border-color:var(--tc);color:#fff}
+
+/* Subscription modal */
+.sub-modal-bg{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:rgba(39,22,16,.75);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:20px
+}
+.sub-modal-bg.open{display:flex}
+.sub-modal{
+  background:var(--cr);border-radius:var(--r-l);
+  padding:36px 28px;max-width:480px;width:100%;
+  box-shadow:var(--sh-l);position:relative;
+  animation:fadeUp .35s ease
+}
+.sub-modal h3{font-family:var(--ff-ed);font-size:30px;font-weight:300;color:var(--dk);margin-bottom:6px}
+.sub-modal-sub{font-size:13px;color:var(--md);margin-bottom:24px}
+.sub-modal-close{
+  position:absolute;top:18px;right:20px;
+  background:none;border:none;font-size:22px;
+  color:var(--lt);cursor:pointer;transition:color var(--tr)
+}
+.sub-modal-close:hover{color:var(--dk)}
+.sub-selected-plan{
+  background:var(--bg);border-radius:var(--r-m);
+  padding:14px 18px;display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:20px
+}
+.ssp-name{font-family:var(--ff-ed);font-size:18px;font-weight:400;color:var(--dk)}
+.ssp-price{font-family:var(--ff-ed);font-size:22px;font-weight:400;color:var(--tc)}
+.sub-modal-note{font-size:12px;color:var(--lt);text-align:center;margin-top:16px;line-height:1.6}
+
+/* ─────────────────────────────────────────
+   EVENT MONETIZATION
+───────────────────────────────────────── */
+.event-sec{background:var(--cr)}
+.event-hero-strip{
+  background:linear-gradient(135deg,var(--dk) 0%,#4A2218 100%);
+  border-radius:var(--r-l);padding:40px 28px;
+  display:grid;grid-template-columns:1fr;gap:24px;
+  margin-bottom:48px;overflow:hidden;position:relative
+}
+@media(min-width:768px){.event-hero-strip{grid-template-columns:1fr 1fr;padding:52px 44px;gap:40px}}
+.event-hero-strip::before{
+  content:'🥂';font-size:120px;opacity:.06;
+  position:absolute;right:20px;top:50%;transform:translateY(-50%);
+  pointer-events:none
+}
+.event-hero-txt .s-tag{color:var(--rs)}
+.event-hero-txt h3{font-family:var(--ff-ed);font-size:clamp(28px,5vw,48px);font-weight:300;color:var(--wh);line-height:1.1;margin-bottom:14px}
+.event-hero-txt h3 em{font-style:italic;color:var(--rs)}
+.event-hero-txt p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.75}
+.event-features{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev-feat{
+  background:rgba(255,255,255,.07);border-radius:var(--r-m);
+  padding:16px 14px;border:1px solid rgba(255,255,255,.1)
+}
+.ev-feat-ico{font-size:22px;margin-bottom:7px}
+.ev-feat h5{font-size:13px;font-weight:500;color:var(--wh);margin-bottom:3px}
+.ev-feat p{font-size:11px;color:rgba(255,255,255,.45);line-height:1.5}
+.event-calc-wrap{
+  background:var(--cb);border-radius:var(--r-l);
+  padding:32px 24px;box-shadow:var(--sh-m);max-width:800px;margin:0 auto
+}
+.event-calc-wrap h3{font-family:var(--ff-ed);font-size:28px;font-weight:300;color:var(--dk);margin-bottom:6px}
+.event-calc-sub{font-size:13px;color:var(--md);margin-bottom:28px}
+.ev-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:20px}
+@media(min-width:600px){.ev-grid{grid-template-columns:1fr 1fr}}
+.ev-field{margin-bottom:0}
+.ev-field label{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--md);margin-bottom:8px}
+.ev-field select,.ev-field input{
+  width:100%;padding:12px 16px;
+  background:var(--cr);border:1.5px solid transparent;
+  border-radius:var(--r-m);font-family:var(--ff-bd);
+  font-size:14px;color:var(--dk);outline:none;
+  transition:border-color var(--tr);
+  -webkit-appearance:none;appearance:none
+}
+.ev-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239B7060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+.ev-field select:focus,.ev-field input:focus{border-color:var(--tc)}
+.ev-services{margin-bottom:20px}
+.ev-services label{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--md);margin-bottom:12px}
+.ev-svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:600px){.ev-svc-grid{grid-template-columns:repeat(3,1fr)}}
+.ev-svc-cb{position:relative}
+.ev-svc-cb input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
+.ev-svc-lbl{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:var(--r-m);
+  border:1.5px solid var(--bg2);background:transparent;
+  font-size:12px;color:var(--md);cursor:pointer;
+  transition:all var(--tr)
+}
+.ev-svc-cb input:checked + .ev-svc-lbl{
+  border-color:var(--tc);background:rgba(192,88,64,.07);color:var(--tc)
+}
+.ev-svc-lbl:hover{border-color:var(--rs)}
+.ev-svc-ico{font-size:16px}
+.ev-svc-price{margin-left:auto;font-size:10px;color:var(--lt)}
+.ev-svc-cb input:checked + .ev-svc-lbl .ev-svc-price{color:var(--tc-d)}
+
+.event-calc-result{
+  background:linear-gradient(135deg,var(--tc) 0%,var(--tc-d) 100%);
+  border-radius:var(--r-m);padding:22px;
+  display:none;margin:20px 0
+}
+.event-calc-result.show{display:block;animation:fadeUp .3s ease}
+.ecr-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ecr-item{text-align:center;background:rgba(255,255,255,.12);border-radius:var(--r-s);padding:12px 8px}
+.ecr-val{font-family:var(--ff-ed);font-size:24px;font-weight:400;color:#fff;line-height:1}
+.ecr-label{font-size:10px;color:rgba(255,255,255,.65);margin-top:3px}
+.ecr-total{
+  text-align:center;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.2)
+}
+.ecr-total-val{font-family:var(--ff-ed);font-size:36px;font-weight:300;color:#fff}
+.ecr-total-label{font-size:12px;color:rgba(255,255,255,.65);margin-top:4px}
+.ev-calc-btns{display:flex;gap:10px;flex-wrap:wrap}
+.ev-calc-btns .btn{flex:1;min-width:140px;padding:13px}
+.btn-dk{background:var(--dk);color:var(--wh);border:none}
+.btn-dk:hover{background:#3C1E12;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<!-- ─── UTILITY BAR ─── -->
+<div class="util-bar">
+  <span>🎁 Подарочные сертификаты от 50 BYN — идеальный подарок!</span>
+  <a href="#certificates">Купить сертификат →</a>
+</div>
+
+<!-- ─── HEADER ─── -->
+<header class="hdr" id="hdr">
+  <a href="#" class="logo">Салон <b>красоты</b><sup>Бизнес</sup></a>
+  <nav><ul class="hdr-nav">
+    <li><a href="#seo-pages">Услуги</a></li>
+    <li><a href="#prices">Цены</a></li>
+    <li><a href="#team">Команда</a></li>
+    <li><a href="#subscription">Клуб</a></li>
+    <li><a href="#events">Вечеринки</a></li>
+    <li><a href="#quiz">Подбор ухода</a></li>
+    <li><a href="#certificates">Сертификаты</a></li>
+    <li><a href="#foot">Контакты</a></li>
+  </ul></nav>
+  <div class="hdr-r">
+    <a href="tel:+375291234567" class="ph">+375 (29) 123-45-67</a>
+    <a href="#booking" class="btn btn-t">Записаться</a>
+  </div>
+</header>
+
+<!-- ─── MOBILE BAR ─── -->
+<div class="mob-bar">
+  <a href="#booking" class="btn btn-t">Записаться онлайн</a>
+  <button class="mob-ph" onclick="location.href='tel:+375291234567'">📞</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-gr"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-cnt">
+    <span class="hero-badge">Барановичи · Профессиональная красота</span>
+    <h1>Место, где вы<br><em>становитесь</em><br>собой</h1>
+    <p class="hero-sub">Профессиональный уход за волосами, кожей и ногтями в атмосфере, где время замедляется. Мастера с опытом от 5 лет и грейдами от стажёра до арт-директора.</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn btn-t">Записаться онлайн</a>
+      <a href="#quiz" class="btn btn-g">Подобрать уход</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-n">8+</div><div class="stat-l">Лет на рынке</div></div>
+    <div><div class="stat-n">1200+</div><div class="stat-l">Довольных клиентов</div></div>
+    <div><div class="stat-n">4.9</div><div class="stat-l">Рейтинг Google</div></div>
+  </div>
+  <div class="hero-sc"><div class="sc-line"></div><span>Листать</span></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SEO LANDING PAGES (Module 2)
+═══════════════════════════════════════ -->
+<div class="seo-nav" id="seo-pages">
+  <button class="seo-tab on" onclick="showSeo(this,'seo-color')">✨ Сложное окрашивание</button>
+  <button class="seo-tab" onclick="showSeo(this,'seo-cosmo')">💆 Аппаратная косметология</button>
+  <button class="seo-tab" onclick="showSeo(this,'seo-nails')">💅 Ногтевой сервис</button>
+  <button class="seo-tab" onclick="showSeo(this,'seo-brows')">👁 Брови и ресницы</button>
+</div>
+
+<!-- SEO: Сложное окрашивание -->
+<div class="seo-page on" id="seo-color">
+  <div class="seo-hero">
+    <div class="seo-hero-txt fu">
+      <span class="s-tag">— Флагманская услуга</span>
+      <h2>Сложное<br><em>окрашивание</em></h2>
+      <p>Балаяж, омбре, шатуш, техника airtouch — воплощаем самые сложные цветовые решения. Используем профессиональные пигменты Wella и Redken для долгосрочного результата.</p>
+      <a href="#booking" class="btn btn-t" style="margin-top:28px;padding:14px 32px">Записаться на консультацию</a>
+    </div>
+    <div class="seo-feats fu d1">
+      <div class="seo-feat"><div class="seo-feat-ico">🎨</div><h4>Балаяж</h4><p>Техника свободной руки для максимально натурального результата</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">💫</div><h4>Airtouch</h4><p>Инновационная техника с феном — фарфоровый переход цвета</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">🌊</div><h4>Шатуш</h4><p>Выгоревший эффект, имитирующий натуральное осветление</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">⚡</div><h4>Омбре</h4><p>Плавный градиент от тёмных корней к светлым концам</p></div>
+    </div>
+  </div>
+  <div class="seo-body">
+    <h3 class="s-title fu" style="margin-bottom:32px">Варианты <em>технологий</em></h3>
+    <div class="seo-grid">
+      <div class="seo-card fu"><h4>Балаяж / Омбре</h4><p>Свободное осветление прядей без фольги. Идеально для русых и каштановых волос. Результат держится 3–4 месяца без жёсткой линии отрастания.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">120</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d1"><h4>Airtouch</h4><p>Феновая техника, при которой короткие волоски удаляются потоком воздуха. Максимально натуральный переход, идеален для тонких и повреждённых волос.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">180</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d2"><h4>Двойное окрашивание</h4><p>Сложная техника с корневым пигментом и осветлёнными длинами. Создаёт 3D-глубину и насыщенность цвета, недостижимую одной краской.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">160</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d3"><h4>Кератиновое выпрямление</h4><p>Профессиональный уход Brazilian Blowout — разглаживает, питает и защищает структуру волоса на 3–5 месяцев.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">150</span><span class="p-cur">BYN</span></div></div>
+    </div>
+    <div class="faq fu">
+      <h3>Частые вопросы</h3>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Сколько длится балаяж? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Процедура занимает от 2.5 до 5 часов в зависимости от длины и густоты волос, желаемого результата. Рекомендуем заложить на первый визит полдня — это время для тщательной консультации, подбора оттенка и качественного исполнения.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Нужна ли подготовка перед окрашиванием? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Приходите с чистыми, не уложенными волосами. За 2 недели до визита не рекомендуем делать домашние маски с силиконами — они мешают равномерному нанесению краски. Расскажите мастеру о предыдущих окрашиваниях.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Почему цена указана «от»? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Итоговая стоимость зависит от длины волос (до плеч / до лопаток / до пояса), густоты, исходного цвета и желаемого результата. Точная цена называется после личной консультации. Мы не делаем скрытых доплат — всё согласовывается заранее.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO: Аппаратная косметология -->
+<div class="seo-page" id="seo-cosmo">
+  <div class="seo-hero">
+    <div class="seo-hero-txt fu">
+      <span class="s-tag">— Косметология</span>
+      <h2>Аппаратная<br><em>косметология</em></h2>
+      <p>Клинически доказанные технологии ухода за кожей. RF-лифтинг, микродермабразия, LED-терапия и профессиональные пилинги под руководством лицензированного косметолога с 9-летним опытом.</p>
+      <a href="#booking" class="btn btn-t" style="margin-top:28px;padding:14px 32px">Записаться к косметологу</a>
+    </div>
+    <div class="seo-feats fu d1">
+      <div class="seo-feat"><div class="seo-feat-ico">⚡</div><h4>RF-лифтинг</h4><p>Радиочастотное омоложение без инъекций — подтяжка контура лица</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">💡</div><h4>LED-терапия</h4><p>Фотобиостимуляция — регенерация, снятие воспалений, акне</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">🔬</div><h4>Микродермабразия</h4><p>Аппаратное шлифование — пигментация, рубцы, текстура кожи</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">💉</div><h4>Биоревитализация</h4><p>Инъекции гиалуроновой кислоты для глубокого увлажнения</p></div>
+    </div>
+  </div>
+  <div class="seo-body">
+    <h3 class="s-title fu" style="margin-bottom:32px">Программы <em>ухода</em></h3>
+    <div class="seo-grid">
+      <div class="seo-card fu"><h4>Базовый уход</h4><p>Диагностика кожи, механическая или ультразвуковая чистка, нанесение профессиональной маски. Подходит для любого типа кожи как стартовая процедура.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">60</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d1"><h4>Антивозрастная программа</h4><p>RF-лифтинг + пептидная маска + LED-красный. Курс 5–8 процедур с интервалом 10–14 дней. Видимый лифтинг-эффект уже после 3-й процедуры.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">120</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d2"><h4>Программа «Чистая кожа»</h4><p>Для проблемной кожи и акне: ультразвуковая чистка + LED-синий + себорегулирующая маска. Результат виден после первой процедуры.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">80</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d3"><h4>Биоревитализация</h4><p>Инъекционное увлажнение гиалуроновой кислотой. Препараты Juvederm, Teosyal. Результат — кожа как после 8 часов сна, держится 4–6 месяцев.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">120</span><span class="p-cur">BYN</span></div></div>
+    </div>
+    <div class="faq fu">
+      <h3>Частые вопросы</h3>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Есть ли противопоказания к аппаратным процедурам? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Да. К аппаратным методам есть ряд противопоказаний: беременность, наличие кардиостимулятора, онкологические заболевания, металлические импланты в зоне воздействия. Полный список уточняется на консультации. Мы проводим анамнез перед каждой процедурой.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Сколько сеансов нужно для результата? <span class="faq-arr">↓</span></button>
+        <div class="faq-a"><p>Зависит от задачи. Для разовых процедур (чистка, увлажнение) — эффект заметен сразу. Для коррекционных программ (акне, пигментация, лифтинг) — курс 5–8 процедур 1–2 раза в неделю с поддерживающими визитами раз в месяц.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO: Ногти -->
+<div class="seo-page" id="seo-nails">
+  <div class="seo-hero">
+    <div class="seo-hero-txt fu">
+      <span class="s-tag">— Ногтевой сервис</span>
+      <h2>Маникюр<br><em>и педикюр</em></h2>
+      <p>Аппаратная подготовка, профессиональные покрытия CND Shellac и гель-лаки Gelish, авторский nail-art. Гигиеничность на уровне медицинского кабинета — стерилизация инструментов обязательна.</p>
+      <a href="#booking" class="btn btn-t" style="margin-top:28px;padding:14px 32px">Записаться на маникюр</a>
+    </div>
+    <div class="seo-feats fu d1">
+      <div class="seo-feat"><div class="seo-feat-ico">💅</div><h4>Shellac / Гель-лак</h4><p>Покрытие без сколов до 4 недель. Широкая палитра — более 200 цветов</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">✨</div><h4>Nail-art</h4><p>Авторский дизайн — от минимализма до сложных 3D-элементов</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">🦶</div><h4>SPA-педикюр</h4><p>Аппаратная обработка + ванночка + парафин. Ноги как новые</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">💎</div><h4>Наращивание</h4><p>Гель или акрил — моделирование формы любой длины и сложности</p></div>
+    </div>
+  </div>
+  <div class="seo-body">
+    <div class="seo-grid">
+      <div class="seo-card fu"><h4>Маникюр с гель-лаком</h4><p>Аппаратная подготовка, покрытие Shellac/Gelish. Держится 3–4 недели. Простой дизайн включён.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">35</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d1"><h4>Педикюр аппаратный</h4><p>Аппаратная обработка натоптышей, покрытие по желанию. Максимально комфортная процедура.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">40</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d2"><h4>Nail-art дизайн</h4><p>Авторские рисунки, градиент, фольга, стразы, 3D-элементы. Цена зависит от сложности.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">10</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d3"><h4>Наращивание ногтей</h4><p>Гель или биогель — восстановление и моделирование формы. Включает базовое покрытие.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">70</span><span class="p-cur">BYN</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO: Брови и ресницы -->
+<div class="seo-page" id="seo-brows">
+  <div class="seo-hero">
+    <div class="seo-hero-txt fu">
+      <span class="s-tag">— Брови и ресницы</span>
+      <h2>Взгляд,<br>который <em>говорит</em></h2>
+      <p>Ламинирование, коррекция и окрашивание бровей, наращивание ресниц. Подбираем форму индивидуально под анатомию лица — никаких шаблонов.</p>
+      <a href="#booking" class="btn btn-t" style="margin-top:28px;padding:14px 32px">Записаться к бровисту</a>
+    </div>
+    <div class="seo-feats fu d1">
+      <div class="seo-feat"><div class="seo-feat-ico">🌿</div><h4>Ламинирование</h4><p>Укладка и фиксация бровей на 6–8 недель без краски и химии</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">✂️</div><h4>Коррекция</h4><p>Восковая депиляция + ниточная техника + пинцет. Идеальный контур</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">🎭</div><h4>Наращивание ресниц</h4><p>Классика, 2D, 3D, Volume — природный или эффектный взгляд</p></div>
+      <div class="seo-feat"><div class="seo-feat-ico">🌸</div><h4>Ламинирование ресниц</h4><p>Завивка и питание собственных ресниц без клея и нарощенных волосков</p></div>
+    </div>
+  </div>
+  <div class="seo-body">
+    <div class="seo-grid">
+      <div class="seo-card fu"><h4>Ламинирование бровей</h4><p>Химическая укладка + ботокс-состав. Брови держат форму 6–8 недель. Коррекция воском включена.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">55</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d1"><h4>Наращивание ресниц</h4><p>Классика (1 к 1) — естественный взгляд. Volume 2D–3D — эффект туши. Держится 3–4 недели.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">70</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d2"><h4>Ламинирование ресниц</h4><p>Завивка собственных ресниц + botox-состав с кератином. Ресницы выглядят длиннее без наращивания.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">60</span><span class="p-cur">BYN</span></div></div>
+      <div class="seo-card fu d3"><h4>Коррекция и окрашивание</h4><p>Хна или профессиональная краска Thuya. Коррекция воском + оформление пинцетом. Результат 3–4 недели.</p><div class="price-tag"><span class="p-from">от</span><span class="p-val">30</span><span class="p-cur">BYN</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DYNAMIC PRICE LIST WITH GRADES
+═══════════════════════════════════════ -->
+<section class="prices" id="prices">
+  <span class="s-tag fu">— Прейскурант</span>
+  <h2 class="s-title fu d1">Выберите <em>своего</em> мастера</h2>
+
+  <div class="grade-tabs fu d2" id="grade-tabs">
+    <button class="grade-tab on" onclick="setGrade(this,'jr')">🌱 Стажёр</button>
+    <button class="grade-tab" onclick="setGrade(this,'md')">⭐ Мастер</button>
+    <button class="grade-tab" onclick="setGrade(this,'sr')">🏆 Старший мастер</button>
+    <button class="grade-tab" onclick="setGrade(this,'ad')">👑 Арт-директор</button>
+  </div>
+  <p class="grade-note fu" id="grade-note">Стажёр — опыт до 2 лет, работает под наблюдением мастера. Отличный выбор для простых процедур.</p>
+
+  <div class="p-filters fu d1">
+    <button class="p-fil on" onclick="filterPrice(this,'all')">Все</button>
+    <button class="p-fil" onclick="filterPrice(this,'hair')">Волосы</button>
+    <button class="p-fil" onclick="filterPrice(this,'face')">Лицо</button>
+    <button class="p-fil" onclick="filterPrice(this,'nails')">Ногти</button>
+    <button class="p-fil" onclick="filterPrice(this,'brows')">Брови</button>
+  </div>
+
+  <div class="fu d2" style="overflow-x:auto">
+  <table class="price-table" id="pt">
+    <thead><tr>
+      <th>Услуга</th>
+      <th>Время</th>
+      <th>Цена</th>
+    </tr></thead>
+    <tbody id="pt-body">
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:12px;color:var(--lt);margin-top:16px;font-style:italic">* Цены указаны для выбранного грейда. Стоимость может варьироваться в зависимости от длины волос и сложности работы.</p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TEAM
+═══════════════════════════════════════ -->
+<section class="team" id="team">
+  <span class="s-tag fu">— Наши мастера</span>
+  <h2 class="s-title fu d1">Профессионалы,<br>которым <em>доверяют</em></h2>
+  <div class="team-grid">
+    <div class="tm fu">
+      <div class="tm-ph"><span class="tm-init">А</span><div class="tm-badge">Арт-директор</div></div>
+      <div class="tm-info">
+        <div class="tm-name">Анна Краснова</div>
+        <div class="tm-role">Стилист-колорист</div>
+        <div class="tm-exp">Опыт: <strong>12 лет</strong></div>
+        <div class="tm-tags"><span class="tm-tag">Окрашивание</span><span class="tm-tag">Балаяж</span><span class="tm-tag">Кератин</span></div>
+        <span class="tm-grade grade-ad">Арт-директор</span>
+      </div>
+    </div>
+    <div class="tm fu d1">
+      <div class="tm-ph"><span class="tm-init">М</span><div class="tm-badge">Мастер</div></div>
+      <div class="tm-info">
+        <div class="tm-name">Марина Соколова</div>
+        <div class="tm-role">Нейл-мастер</div>
+        <div class="tm-exp">Опыт: <strong>7 лет</strong></div>
+        <div class="tm-tags"><span class="tm-tag">Маникюр</span><span class="tm-tag">Педикюр</span><span class="tm-tag">Nail-art</span></div>
+        <span class="tm-grade grade-sr">Старший мастер</span>
+      </div>
+    </div>
+    <div class="tm fu d2">
+      <div class="tm-ph"><span class="tm-init">О</span><div class="tm-badge">Косметолог</div></div>
+      <div class="tm-info">
+        <div class="tm-name">Ольга Петрова</div>
+        <div class="tm-role">Косметолог-эстетист</div>
+        <div class="tm-exp">Опыт: <strong>9 лет</strong></div>
+        <div class="tm-tags"><span class="tm-tag">Уход за лицом</span><span class="tm-tag">Чистки</span><span class="tm-tag">RF-лифтинг</span></div>
+        <span class="tm-grade grade-sr">Старший мастер</span>
+      </div>
+    </div>
+    <div class="tm fu d3">
+      <div class="tm-ph"><span class="tm-init">Д</span><div class="tm-badge">Мастер</div></div>
+      <div class="tm-info">
+        <div class="tm-name">Дарья Новак</div>
+        <div class="tm-role">Бровист</div>
+        <div class="tm-exp">Опыт: <strong>5 лет</strong></div>
+        <div class="tm-tags"><span class="tm-tag">Брови</span><span class="tm-tag">Ламинирование</span><span class="tm-tag">Ресницы</span></div>
+        <span class="tm-grade grade-md">Мастер</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LOOKBOOK
+═══════════════════════════════════════ -->
+<section class="lookbook" id="lookbook">
+  <span class="s-tag fu">— Наши работы</span>
+  <h2 class="s-title fu d1">Lookbook <em>2025</em></h2>
+  <div class="lb-grid">
+    <div class="lb-item fu"><div class="lb-ph lb-1">📷 Фото работ</div><div class="lb-ov"><div class="lb-info"><div class="lb-work">Балаяж / Окрашивание</div><div class="lb-master">Мастер: Анна К.</div></div></div></div>
+    <div class="lb-item fu d1"><div class="lb-ph lb-2">📷</div><div class="lb-ov"><div class="lb-info"><div class="lb-work">Nail-art</div><div class="lb-master">Мастер: Марина С.</div></div></div></div>
+    <div class="lb-item fu d2"><div class="lb-ph lb-3">📷</div><div class="lb-ov"><div class="lb-info"><div class="lb-work">Ламинирование бровей</div><div class="lb-master">Мастер: Дарья Н.</div></div></div></div>
+    <div class="lb-item fu"><div class="lb-ph lb-4">📷</div><div class="lb-ov"><div class="lb-info"><div class="lb-work">Уход за кожей</div><div class="lb-master">Мастер: Ольга П.</div></div></div></div>
+    <div class="lb-item fu d1"><div class="lb-ph lb-5">📷</div><div class="lb-ov"><div class="lb-info"><div class="lb-work">Стрижка / Укладка</div><div class="lb-master">Мастер: Анна К.</div></div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     QUIZ — Lead Capture (Module 2)
+═══════════════════════════════════════ -->
+<section class="quiz-sec" id="quiz">
+  <span class="s-tag fu">— Квиз · Подбор ухода</span>
+  <h2 class="s-title fu d1">Узнайте, какой<br>уход <em>нужен вам</em></h2>
+  <p class="fu d2" style="color:rgba(255,255,255,.55);font-size:15px;margin-bottom:48px;max-width:520px">Ответьте на 4 вопроса — и получите персональную программу ухода + скидку 10% на первый визит.</p>
+
+  <div class="quiz-wrap fu d3">
+    <div class="quiz-progress" id="qprog">
+      <div class="qp-dot on" id="qd0"></div>
+      <div class="qp-dot" id="qd1"></div>
+      <div class="qp-dot" id="qd2"></div>
+      <div class="qp-dot" id="qd3"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-panel on" id="qp0">
+      <div class="quiz-q">Что вас беспокоит<br>больше всего?</div>
+      <div class="quiz-sub">Выберите один вариант</div>
+      <div class="quiz-opts">
+        <button class="qopt" onclick="pickQ(this,0,0)">💇 Состояние и вид волос</button>
+        <button class="qopt" onclick="pickQ(this,0,1)">✨ Кожа лица</button>
+        <button class="qopt" onclick="pickQ(this,0,2)">💅 Ногти и руки</button>
+        <button class="qopt" onclick="pickQ(this,0,3)">👁 Брови и ресницы</button>
+      </div>
+      <button class="btn btn-t" onclick="nextQ(1)" style="width:100%;padding:14px">Далее →</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-panel" id="qp1">
+      <div class="quiz-q">Как часто вы<br>посещаете салон?</div>
+      <div class="quiz-sub">Это поможет подобрать оптимальный ритм</div>
+      <div class="quiz-opts">
+        <button class="qopt" onclick="pickQ(this,1,0)">🆕 Первый раз</button>
+        <button class="qopt" onclick="pickQ(this,1,1)">📅 Раз в 2–3 месяца</button>
+        <button class="qopt" onclick="pickQ(this,1,2)">🗓 Раз в месяц</button>
+        <button class="qopt" onclick="pickQ(this,1,3)">✅ Регулярно, каждые 2–3 недели</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="nextQ(0)">← Назад</button>
+        <button class="btn btn-t" onclick="nextQ(2)">Далее →</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-panel" id="qp2">
+      <div class="quiz-q">Какой результат<br>вы хотите?</div>
+      <div class="quiz-sub">Максимально честно 😊</div>
+      <div class="quiz-opts">
+        <button class="qopt" onclick="pickQ(this,2,0)">🧹 Привести в порядок — базовый уход</button>
+        <button class="qopt" onclick="pickQ(this,2,1)">🌟 Заметный результат и комплименты</button>
+        <button class="qopt" onclick="pickQ(this,2,2)">💎 Трансформация — хочу совсем иначе</button>
+        <button class="qopt" onclick="pickQ(this,2,3)">🔄 Поддерживать уже хороший результат</button>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="nextQ(1)">← Назад</button>
+        <button class="btn btn-t" onclick="nextQ(3)">Далее →</button>
+      </div>
+    </div>
+
+    <!-- Q4: Contact capture -->
+    <div class="quiz-panel" id="qp3">
+      <div class="quiz-q">Почти готово!<br>Куда отправить программу?</div>
+      <div class="quiz-sub">Вышлем персональный план + промокод на скидку 10%</div>
+      <div class="quiz-contact">
+        <div class="qf"><label>Ваше имя</label><input type="text" id="q-name" placeholder="Анна"></div>
+        <div class="qf"><label>Телефон или WhatsApp</label><input type="tel" id="q-phone" placeholder="+375 (29) 000-00-00"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="nextQ(2)">← Назад</button>
+        <button class="btn btn-t" onclick="submitQuiz()" style="flex:2;padding:14px">Получить программу ✓</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="quiz-result" id="q-result">
+      <div class="qr-icon">🎉</div>
+      <div class="qr-title">Ваша программа готова!</div>
+      <div class="qr-text">Отправили план ухода на ваш номер. Промокод <strong style="color:var(--rs)">QUIZ10</strong> даёт скидку 10% на первый визит.</div>
+      <div class="qr-recs" id="q-recs"></div>
+      <a href="#booking" class="btn btn-t" style="width:100%;padding:14px;text-align:center">Записаться со скидкой 10% →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     REVIEWS
+═══════════════════════════════════════ -->
+<section class="reviews" id="reviews">
+  <div class="rv-hdr">
+    <div><span class="s-tag">— Отзывы клиентов</span><h2 class="s-title">Они уже<br><em>убедились</em></h2></div>
+    <div class="rating-box"><div class="r-num">4.9</div><div class="r-stars">★★★★★</div><div class="r-src">Google Maps · 148 отзывов</div></div>
+  </div>
+  <div class="rv-grid">
+    <div class="rv fu">
+      <div class="rv-top"><div class="rv-av av1">Н</div><div class="rv-who"><div class="name">Наталья В.</div><div class="dt">2 недели назад</div></div><div class="rv-stars">★★★★★</div></div>
+      <p class="rv-text">«Наконец нашла мастера по окрашиванию, которому можно доверять. Анна сделала именно то, что я хотела — балаяж получился натуральным и живым.»</p>
+    </div>
+    <div class="rv fu d1">
+      <div class="rv-top"><div class="rv-av av2">И</div><div class="rv-who"><div class="name">Ирина К.</div><div class="dt">1 месяц назад</div></div><div class="rv-stars">★★★★★</div></div>
+      <p class="rv-text">«Делала маникюр и педикюр у Марины. Очень аккуратно, чисто, комфортно. Гель-лак держится уже три недели без сколов.»</p>
+    </div>
+    <div class="rv fu d2">
+      <div class="rv-top"><div class="rv-av av3">Е</div><div class="rv-who"><div class="name">Елена М.</div><div class="dt">3 недели назад</div></div><div class="rv-stars">★★★★★</div></div>
+      <p class="rv-text">«Записалась на RF-лифтинг к Ольге — результат виден после первой процедуры. Кожа подтянулась, стала более упругой. Профессионал!»</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     GIFT CERTIFICATES — E-commerce Lite (Module 2)
+═══════════════════════════════════════ -->
+<section class="cert-sec" id="certificates">
+  <span class="s-tag fu">— E-commerce · Подарки</span>
+  <h2 class="s-title fu d1">Подарочные<br><em>сертификаты</em></h2>
+  <p class="fu d2" style="color:var(--md);font-size:15px;margin-bottom:48px;max-width:540px">Электронный сертификат на любую сумму — отправим на почту мгновенно после оплаты. Действует 12 месяцев.</p>
+
+  <div class="cert-grid">
+    <!-- Certificate preview -->
+    <div class="fu">
+      <div class="cert-preview" id="cert-card">
+        <div class="cv-top">
+          <span class="cv-logo">Салон <b>красоты</b></span>
+          <span class="cv-badge">Подарочный сертификат</span>
+        </div>
+        <div class="cv-amount" id="cv-amount">100 <span>BYN</span></div>
+        <div class="cv-bot">
+          <div class="cv-to">Для <strong id="cv-name">Получателя</strong></div>
+          <div class="cv-valid">Действует 12 месяцев<br>г. Барановичи</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert form -->
+    <div class="fu d1">
+      <div class="cert-form" id="cert-form">
+        <h3>Оформить сертификат</h3>
+        <div class="cf"><label>Сумма сертификата</label>
+          <div class="amount-opts">
+            <button class="amt" onclick="setAmt(this,50)">50 BYN</button>
+            <button class="amt sel" onclick="setAmt(this,100)">100 BYN</button>
+            <button class="amt" onclick="setAmt(this,150)">150 BYN</button>
+            <button class="amt" onclick="setAmt(this,200)">200 BYN</button>
+            <button class="amt" onclick="setAmt(this,300)">300 BYN</button>
+            <button class="amt" onclick="setAmt(this,0)">Своя сумма</button>
+          </div>
+          <input type="number" class="amt-custom" id="amt-custom" placeholder="Введите сумму в BYN" style="display:none" oninput="customAmt(this)">
+        </div>
+        <div class="cf">
+          <label>Кому дарите (имя получателя)</label>
+          <input type="text" id="cert-to" placeholder="Мария" oninput="updateCertPreview()">
+        </div>
+        <div class="cf">
+          <label>E-mail покупателя (куда отправить)</label>
+          <input type="email" id="cert-email" placeholder="you@example.com">
+        </div>
+        <div class="cf">
+          <label>Пожелание (необязательно)</label>
+          <textarea id="cert-msg" rows="2" placeholder="С днём рождения! Желаю тебе..."></textarea>
+        </div>
+        <div class="cert-total">
+          <span>К оплате</span>
+          <strong id="cert-price">100 BYN</strong>
+        </div>
+        <button class="btn btn-t cert-pay-btn" onclick="buyCert()">💳 Перейти к оплате</button>
+      </div>
+
+      <!-- Success state -->
+      <div class="cert-ok" id="cert-ok">
+        <div class="co-icon">🎁</div>
+        <div class="co-title">Сертификат оформлен!</div>
+        <p class="co-text">Сертификат отправлен на указанный e-mail. Также сохраните код для активации:</p>
+        <div class="co-code">
+          <span id="co-code-val">SALON-XXXX</span>
+          <button class="co-copy" onclick="copyCode()">Копировать</button>
+        </div>
+        <p style="font-size:13px;color:var(--lt)">Предъявите код администратору при посещении. Действует 12 месяцев.</p>
+        <button class="btn btn-g" onclick="resetCert()" style="margin-top:16px;width:100%;padding:13px">Оформить ещё один</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     BOOKING (inherited from Basic + grade selector)
+═══════════════════════════════════════ -->
+<section class="booking" id="booking">
+  <span class="s-tag fu">— Онлайн-запись</span>
+  <h2 class="s-title fu d1">Запишитесь <em>прямо сейчас</em></h2>
+
+  <div class="bk-wrap fu d2">
+    <div class="bk-steps" id="bk-steps">
+      <div class="bk-step on" id="si1"><span>1</span> Услуга</div>
+      <div class="bk-sep"></div>
+      <div class="bk-step" id="si2"><span>2</span> Дата и время</div>
+      <div class="bk-sep"></div>
+      <div class="bk-step" id="si3"><span>3</span> Контакты</div>
+    </div>
+
+    <div class="bk-panel" id="p1">
+      <div class="bk-field">
+        <label>Категория услуги *</label>
+        <select id="svc-cat" onchange="updateSvcList()">
+          <option value="">— Выберите категорию —</option>
+          <option value="hair">💇 Волосы</option>
+          <option value="face">✨ Лицо</option>
+          <option value="nails">💅 Ногти</option>
+          <option value="body">🌿 Тело</option>
+          <option value="brows">👁 Брови и ресницы</option>
+        </select>
+      </div>
+      <div class="bk-field">
+        <label>Услуга *</label>
+        <select id="svc-name"><option value="">— Сначала выберите категорию —</option></select>
+      </div>
+      <div class="bk-field">
+        <label>Предпочитаемый мастер</label>
+        <select id="master">
+          <option value="any">Любой свободный мастер</option>
+          <option value="anna">Анна Краснова — Арт-директор</option>
+          <option value="marina">Марина Соколова — Старший мастер</option>
+          <option value="olga">Ольга Петрова — Старший мастер</option>
+          <option value="dasha">Дарья Новак — Мастер</option>
+        </select>
+      </div>
+      <div class="bk-field">
+        <label>Промокод (если есть)</label>
+        <input type="text" id="promo" placeholder="Например: QUIZ10">
+      </div>
+      <button class="btn btn-t bk-full" onclick="goStep(2)">Далее — Выбрать дату →</button>
+    </div>
+
+    <div class="bk-panel hidden" id="p2">
+      <div class="bk-field">
+        <label>Дата визита *</label>
+        <input type="date" id="bk-date" onchange="buildSlots()">
+      </div>
+      <div class="bk-field">
+        <label>Удобное время *</label>
+        <div class="time-grid" id="time-grid"><p style="font-size:13px;color:var(--lt);grid-column:1/-1">Выберите дату, чтобы увидеть доступное время</p></div>
+      </div>
+      <div class="bk-nav">
+        <button class="btn btn-g" onclick="goStep(1)">← Назад</button>
+        <button class="btn btn-t" onclick="goStep(3)">Далее — Контакты →</button>
+      </div>
+    </div>
+
+    <div class="bk-panel hidden" id="p3">
+      <div class="bk-row">
+        <div class="bk-field"><label>Имя *</label><input type="text" id="fname" placeholder="Анна" autocomplete="given-name"></div>
+        <div class="bk-field"><label>Фамилия *</label><input type="text" id="lname" placeholder="Иванова" autocomplete="family-name"></div>
+      </div>
+      <div class="bk-field"><label>Телефон *</label><input type="tel" id="phone" placeholder="+375 (29) 000-00-00" autocomplete="tel"></div>
+      <div class="bk-field"><label>Комментарий</label><textarea id="comment" rows="3" placeholder="Пожелания, аллергии, особые запросы..."></textarea></div>
+      <div class="bk-nav">
+        <button class="btn btn-g" onclick="goStep(2)">← Назад</button>
+        <button class="btn btn-t" id="submit-btn" onclick="submitBooking()">✓ Подтвердить запись</button>
+      </div>
+    </div>
+
+    <div class="bk-success hidden" id="bk-ok">
+      <div class="ok-icon">✓</div>
+      <h3>Запись подтверждена!</h3>
+      <p>Свяжемся в течение 30 минут. Спасибо, что выбрали нас!</p>
+      <div class="ok-summary" id="ok-summary"></div>
+      <button class="btn btn-t" onclick="resetForm()" style="padding:13px 32px">Записаться ещё раз</button>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     BNPL — BUY NOW PAY LATER
+═══════════════════════════════════════ -->
+<section class="bnpl-sec" id="bnpl">
+  <span class="s-tag fu">— FinTech · Рассрочка</span>
+  <h2 class="s-title fu d1">Инвестируйте<br>в себя <em>сейчас</em></h2>
+  <p class="fu d2" style="color:var(--md);font-size:15px;margin-bottom:40px;max-width:540px">Дорогие комплексы — доступнее с рассрочкой без переплат. Выберите программу и рассчитайте платёж прямо здесь.</p>
+  <div class="bnpl-grid">
+    <div class="bnpl-cards fu">
+      <div class="bnpl-card sel" id="bnpl-0" onclick="selectBnpl(0, 'На 3 части', 0)">
+        <div class="bnpl-card-top">
+          <div class="bnpl-name">На 3 части</div>
+          <div class="bnpl-badge green">Без %</div>
+        </div>
+        <div class="bnpl-desc">Разбейте оплату на 3 равных части. Первая — сегодня, следующие — через 30 и 60 дней.</div>
+        <div class="bnpl-parts">
+          <div class="bnpl-part"><div class="bp-num">1</div><div class="bp-label">Сегодня</div></div>
+          <div class="bnpl-part"><div class="bp-num">+30</div><div class="bp-label">Дней</div></div>
+          <div class="bnpl-part"><div class="bp-num">+60</div><div class="bp-label">Дней</div></div>
+        </div>
+      </div>
+      <div class="bnpl-card" id="bnpl-1" onclick="selectBnpl(1, 'На 6 частей', 0)">
+        <div class="bnpl-card-top">
+          <div class="bnpl-name">На 6 частей</div>
+          <div class="bnpl-badge">+3% в мес.</div>
+        </div>
+        <div class="bnpl-desc">Растяните стоимость на полгода. Удобно для дорогих антивозрастных программ и курсов косметологии.</div>
+        <div class="bnpl-parts">
+          <div class="bnpl-part"><div class="bp-num">1</div><div class="bp-label">Оплата</div></div>
+          <div class="bnpl-part"><div class="bp-num">×6</div><div class="bp-label">Месяцев</div></div>
+          <div class="bnpl-part"><div class="bp-num">3%</div><div class="bp-label">В месяц</div></div>
+        </div>
+      </div>
+      <div class="bnpl-card" id="bnpl-2" onclick="selectBnpl(2, 'На 12 частей', 0)">
+        <div class="bnpl-card-top">
+          <div class="bnpl-name">На 12 частей</div>
+          <div class="bnpl-badge">+2% в мес.</div>
+        </div>
+        <div class="bnpl-desc">Годовая рассрочка — идеальна для покупки годового курса или VIP-программы. Минимальный ежемесячный платёж.</div>
+        <div class="bnpl-parts">
+          <div class="bnpl-part"><div class="bp-num">1</div><div class="bp-label">Оплата</div></div>
+          <div class="bnpl-part"><div class="bp-num">×12</div><div class="bp-label">Месяцев</div></div>
+          <div class="bnpl-part"><div class="bp-num">2%</div><div class="bp-label">В месяц</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bnpl-calc fu d1">
+      <h3>Рассчитать платёж</h3>
+      <div class="bc-field">
+        <label>Комплекс услуг</label>
+        <select id="bnpl-svc" onchange="calcBnpl()">
+          <option value="200">Антивозрастная программа (курс 5 сеансов) — 200 BYN</option>
+          <option value="350">Балаяж + кератиновое выпрямление + уход — 350 BYN</option>
+          <option value="400">Курс RF-лифтинга (8 процедур) — 400 BYN</option>
+          <option value="500">VIP-комплекс «Полное преображение» — 500 BYN</option>
+          <option value="custom">Своя сумма...</option>
+        </select>
+      </div>
+      <div class="bc-field" id="bnpl-custom-wrap" style="display:none">
+        <label>Сумма (BYN)</label>
+        <input type="number" id="bnpl-custom" placeholder="Например: 250" oninput="calcBnpl()" min="50">
+      </div>
+      <div class="bc-field">
+        <label>Способ рассрочки</label>
+        <select id="bnpl-type" onchange="calcBnpl()">
+          <option value="3x0">На 3 части — без %</option>
+          <option value="6x3">На 6 частей — 3% в мес.</option>
+          <option value="12x2">На 12 частей — 2% в мес.</option>
+        </select>
+      </div>
+      <div class="bnpl-result" id="bnpl-result">
+        <div class="br-row">
+          <span class="br-label">Стоимость комплекса</span>
+          <span class="br-val" id="br-total">—</span>
+        </div>
+        <div class="br-row">
+          <span class="br-label">Количество платежей</span>
+          <span class="br-val" id="br-count">—</span>
+        </div>
+        <div class="br-row">
+          <span class="br-label">Платёж в месяц</span>
+          <span class="br-val accent" id="br-monthly">—</span>
+        </div>
+      </div>
+      <button class="btn btn-t bnpl-apply-btn" onclick="openBnplForm()">Оформить рассрочку →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SUBSCRIPTION / CLUB MEMBERSHIP
+═══════════════════════════════════════ -->
+<section class="sub-sec" id="subscription">
+  <span class="s-tag fu">— Клубная карта · Подписка</span>
+  <h2 class="s-title fu d1">Безлимитный<br><em>уход</em> каждый месяц</h2>
+  <p class="fu d2" style="color:rgba(255,255,255,.62);font-size:15px;margin-bottom:48px;max-width:560px">Клубная карта — это ежемесячная подписка с фиксированной ценой. Никаких ограничений, никаких сюрпризов. Отменить можно в любой момент.</p>
+  <div class="sub-plans">
+    <div class="sub-plan fu d1">
+      <div class="sub-icon">🌸</div>
+      <div class="sub-plan-name">Старт</div>
+      <div class="sub-plan-tag">Для начинающих</div>
+      <div class="sub-price">
+        <span class="sub-price-val">89<span class="sub-price-cur">BYN</span></span>
+        <span class="sub-price-per">в месяц</span>
+      </div>
+      <ul class="sub-feats">
+        <li>2 укладки в месяц</li>
+        <li>1 маникюр в месяц</li>
+        <li>Скидка 10% на все услуги</li>
+        <li>Приоритетная запись</li>
+        <li class="dim">Косметология</li>
+        <li class="dim">VIP-мастер</li>
+      </ul>
+      <button class="sub-btn" onclick="openSubModal('Старт','89')">Выбрать план</button>
+    </div>
+    <div class="sub-plan popular fu d2">
+      <div class="sub-pop-badge">✦ Популярный</div>
+      <div class="sub-icon">💎</div>
+      <div class="sub-plan-name">Прелесть</div>
+      <div class="sub-plan-tag">Всё включено</div>
+      <div class="sub-price">
+        <span class="sub-price-val">179<span class="sub-price-cur">BYN</span></span>
+        <span class="sub-price-per">в месяц</span>
+      </div>
+      <ul class="sub-feats">
+        <li>Безлимитные укладки</li>
+        <li>2 маникюра в месяц</li>
+        <li>1 процедура для лица</li>
+        <li>Скидка 15% на все услуги</li>
+        <li>Приоритетная запись</li>
+        <li class="dim">VIP-мастер</li>
+      </ul>
+      <button class="sub-btn" onclick="openSubModal('Прелесть','179')">Выбрать план</button>
+    </div>
+    <div class="sub-plan fu d3">
+      <div class="sub-icon">👑</div>
+      <div class="sub-plan-name">Элит</div>
+      <div class="sub-plan-tag">Максимум</div>
+      <div class="sub-price">
+        <span class="sub-price-val">299<span class="sub-price-cur">BYN</span></span>
+        <span class="sub-price-per">в месяц</span>
+      </div>
+      <ul class="sub-feats">
+        <li>Безлимитные укладки</li>
+        <li>Безлимитный маникюр</li>
+        <li>2 косметологии в месяц</li>
+        <li>Скидка 20% на все услуги</li>
+        <li>Приоритетная запись</li>
+        <li>Личный мастер Арт-директор</li>
+      </ul>
+      <button class="sub-btn" onclick="openSubModal('Элит','299')">Выбрать план</button>
+    </div>
+  </div>
+  <div class="fu d2" style="text-align:center">
+    <p style="color:rgba(255,255,255,.4);font-size:12px">Рекуррентный платёж списывается автоматически каждый месяц. Отмена — в любой момент из личного кабинета без штрафов.</p>
+  </div>
+</section>
+
+<!-- Subscription Modal -->
+<div class="sub-modal-bg" id="sub-modal-bg" onclick="closeSubModal(event)">
+  <div class="sub-modal">
+    <button class="sub-modal-close" onclick="closeSubModal()">×</button>
+    <h3>Оформить подписку</h3>
+    <p class="sub-modal-sub">Введите данные — мы свяжемся для активации карты и настройки платежей.</p>
+    <div class="sub-selected-plan">
+      <span class="ssp-name" id="modal-plan-name">Прелесть</span>
+      <span class="ssp-price" id="modal-plan-price">179 BYN/мес</span>
+    </div>
+    <div class="cf"><label>Имя и фамилия</label><input type="text" id="sub-name" placeholder="Анна Иванова"></div>
+    <div class="cf"><label>Телефон</label><input type="tel" id="sub-phone" placeholder="+375 (29) 000-00-00"></div>
+    <div class="cf"><label>E-mail (для личного кабинета)</label><input type="email" id="sub-email" placeholder="you@example.com"></div>
+    <button class="btn btn-t" style="width:100%;padding:14px;font-size:14px;margin-top:4px" onclick="submitSub()">💳 Подключить подписку →</button>
+    <p class="sub-modal-note">Нажимая кнопку, вы соглашаетесь с условиями клубного членства. Первый платёж — сегодня, далее — ежемесячно в тот же день.</p>
+    <div id="sub-ok" style="display:none;text-align:center;padding:16px 0 8px">
+      <div style="font-size:40px;margin-bottom:10px">🎉</div>
+      <div style="font-family:var(--ff-ed);font-size:24px;color:var(--dk);margin-bottom:8px">Заявка принята!</div>
+      <p style="font-size:13px;color:var(--md)">Свяжемся в течение часа для активации вашей клубной карты.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     EVENT MONETIZATION
+═══════════════════════════════════════ -->
+<section class="event-sec" id="events">
+  <span class="s-tag fu">— Event · Аренда салона</span>
+  <h2 class="s-title fu d1">Закрытые<br><em>вечеринки</em> и девичники</h2>
+  <div class="event-hero-strip fu d2">
+    <div class="event-hero-txt">
+      <span class="s-tag">— Только для вас</span>
+      <h3>Весь салон — в вашем<br><em>распоряжении</em></h3>
+      <p>Арендуйте салон целиком для закрытой вечеринки, девичника, корпоратива или юбилея. Команда мастеров, шампанское, декор — всё включено.</p>
+    </div>
+    <div class="event-features">
+      <div class="ev-feat"><div class="ev-feat-ico">🥂</div><h5>Девичники</h5><p>Макияж, маникюр, причёски для всей компании</p></div>
+      <div class="ev-feat"><div class="ev-feat-ico">🎂</div><h5>Дни рождения</h5><p>VIP-уход именинницы + услуги для гостей</p></div>
+      <div class="ev-feat"><div class="ev-feat-ico">💼</div><h5>Корпоративы</h5><p>Командные бьюти-процедуры, тимбилдинг</p></div>
+      <div class="ev-feat"><div class="ev-feat-ico">💍</div><h5>Сборы невесты</h5><p>Полная подготовка к свадьбе в закрытом формате</p></div>
+    </div>
+  </div>
+
+  <div class="event-calc-wrap fu">
+    <h3>Калькулятор стоимости</h3>
+    <p class="event-calc-sub">Выберите параметры — получите предварительную оценку мероприятия</p>
+    <div class="ev-grid">
+      <div class="ev-field">
+        <label>Тип мероприятия</label>
+        <select id="ev-type" onchange="calcEvent()">
+          <option value="hen">Девичник / ДР</option>
+          <option value="corp">Корпоратив</option>
+          <option value="wed">Сборы невесты</option>
+          <option value="priv">Закрытая вечеринка</option>
+        </select>
+      </div>
+      <div class="ev-field">
+        <label>Количество гостей</label>
+        <select id="ev-guests" onchange="calcEvent()">
+          <option value="2">2–3 человека</option>
+          <option value="5">4–6 человек</option>
+          <option value="8">7–10 человек</option>
+          <option value="12">10+ человек</option>
+        </select>
+      </div>
+      <div class="ev-field">
+        <label>Длительность</label>
+        <select id="ev-hours" onchange="calcEvent()">
+          <option value="2">2 часа</option>
+          <option value="3">3 часа</option>
+          <option value="4">4 часа</option>
+          <option value="6">6 часов (весь день)</option>
+        </select>
+      </div>
+      <div class="ev-field">
+        <label>День проведения</label>
+        <select id="ev-day" onchange="calcEvent()">
+          <option value="1">Будни (Пн–Чт)</option>
+          <option value="1.3">Пятница</option>
+          <option value="1.5">Выходные</option>
+        </select>
+      </div>
+    </div>
+    <div class="ev-services">
+      <label>Включить услуги (на одного гостя)</label>
+      <div class="ev-svc-grid">
+        <label class="ev-svc-cb"><input type="checkbox" checked onchange="calcEvent()"><span class="ev-svc-lbl"><span class="ev-svc-ico">💅</span>Маникюр<span class="ev-svc-price">+35 BYN</span></span></label>
+        <label class="ev-svc-cb"><input type="checkbox" checked onchange="calcEvent()"><span class="ev-svc-lbl"><span class="ev-svc-ico">💄</span>Макияж<span class="ev-svc-price">+50 BYN</span></span></label>
+        <label class="ev-svc-cb"><input type="checkbox" onchange="calcEvent()"><span class="ev-svc-lbl"><span class="ev-svc-ico">💇</span>Укладка<span class="ev-svc-price">+25 BYN</span></span></label>
+        <label class="ev-svc-cb"><input type="checkbox" onchange="calcEvent()"><span class="ev-svc-lbl"><span class="ev-svc-ico">✨</span>Уход лицо<span class="ev-svc-price">+60 BYN</span></span></label>
+        <label class="ev-svc-cb"><input type="checkbox" onchange="calcEvent()"><span class="ev-svc-lbl"><span class="ev-svc-ico">🥂</span>Фото + шампанское<span class="ev-svc-price">+30 BYN</span></span></label>
+        <label class="ev-svc-cb"><input type="checkbox" onchange="calcEvent()"><span class="ev-svc-lbl"><span class="ev-svc-ico">🎀</span>Декор + подарки<span class="ev-svc-price">+40 BYN</span></span></label>
+      </div>
+    </div>
+    <div class="event-calc-result" id="ev-result">
+      <div class="ecr-rows">
+        <div class="ecr-item"><div class="ecr-val" id="ecr-guests">—</div><div class="ecr-label">Гостей</div></div>
+        <div class="ecr-item"><div class="ecr-val" id="ecr-hours">—</div><div class="ecr-label">Часов</div></div>
+        <div class="ecr-item"><div class="ecr-val" id="ecr-rent">—</div><div class="ecr-label">Аренда, BYN</div></div>
+        <div class="ecr-item"><div class="ecr-val" id="ecr-svcs">—</div><div class="ecr-label">Услуги, BYN</div></div>
+      </div>
+      <div class="ecr-total">
+        <div class="ecr-total-val" id="ecr-total">— BYN</div>
+        <div class="ecr-total-label">Предварительная стоимость · Точная цена — после консультации</div>
+      </div>
+    </div>
+    <div class="ev-calc-btns">
+      <button class="btn btn-t" onclick="calcEvent();document.getElementById('ev-result').classList.add('show')">Рассчитать стоимость</button>
+      <button class="btn btn-dk" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Забронировать дату →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     MAP
+═══════════════════════════════════════ -->
+<section class="map-sec">
+  <div class="map-inner">
+    <div class="map-info">
+      <span class="s-tag">— Как нас найти</span>
+      <h2 class="s-title">Мы в<br><em>Барановичах</em></h2>
+      <div class="map-details">
+        <div class="map-detail"><span class="md-ico">📍</span><div><strong>Адрес</strong><p>г. Барановичи, ул. Примерная, 10</p></div></div>
+        <div class="map-detail"><span class="md-ico">⏰</span><div><strong>Часы работы</strong><p>Пн–Сб: 9:00 – 20:00<br>Вс: 10:00 – 18:00</p></div></div>
+        <div class="map-detail"><span class="md-ico">📞</span><div><strong>Телефон</strong><p><a href="tel:+375291234567">+375 (29) 123-45-67</a></p></div></div>
+        <div class="map-detail"><span class="md-ico">🚗</span><div><strong>Парковка</strong><p>Бесплатная парковка во дворе</p></div></div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=25.9700%2C53.1150%2C26.0700%2C53.1550&layer=mapnik&marker=53.1333%2C26.0167" loading="lazy" allowfullscreen title="Карта — Салон красоты в Барановичах"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer id="foot">
+  <div class="ft-grid">
+    <div>
+      <a href="#" class="ft-logo">Салон <b>красоты</b></a>
+      <p class="ft-desc">Профессиональный уход в тёплой, уютной атмосфере. Ваша красота — наша страсть и призвание.</p>
+      <div class="ft-social">
+        <a class="sc" href="#" title="Instagram">Ig</a>
+        <a class="sc" href="#" title="Telegram">Tg</a>
+        <a class="sc" href="#" title="TikTok">Tk</a>
+        <a class="sc" href="#" title="VK">Vk</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-h">Услуги</div>
+      <ul class="ft-ul">
+        <li><a href="#seo-pages">Сложное окрашивание</a></li>
+        <li><a href="#seo-pages">Аппаратная косметология</a></li>
+        <li><a href="#seo-pages">Ногтевой сервис</a></li>
+        <li><a href="#seo-pages">Брови и ресницы</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-h">Сервис</div>
+      <ul class="ft-ul">
+        <li><a href="#quiz">Подбор ухода (Квиз)</a></li>
+        <li><a href="#certificates">Подарочные сертификаты</a></li>
+        <li><a href="#subscription">Клубная карта</a></li>
+        <li><a href="#bnpl">Рассрочка BNPL</a></li>
+        <li><a href="#events">Вечеринки и девичники</a></li>
+        <li><a href="#booking">Онлайн-запись</a></li>
+        <li><a href="#prices">Цены и грейды</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-h">Контакты</div>
+      <ul class="ft-ul">
+        <li><a href="tel:+375291234567">+375 (29) 123-45-67</a></li>
+        <li><a href="#">г. Барановичи</a></li>
+        <li><a href="#">Пн–Сб: 9:00 – 20:00</a></li>
+        <li><a href="#">Вс: 10:00 – 18:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 Салон красоты. Все права защищены. &nbsp;·&nbsp; УНП: BЕ8793005</p>
+    <a href="#" class="canc-link">Политика отмены записи</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════ -->
+<script>
+// ── GOOGLE SHEETS URL (replace with your Apps Script deployment)
+const GS_URL = 'https://script.google.com/macros/s/REPLACE_WITH_YOUR_SCRIPT_ID/exec';
+
+// ── HEADER
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => hdr.classList.toggle('up', scrollY > 60));
+
+// ── SCROLL FADE-IN
+const obs = new IntersectionObserver(els => {
+  els.forEach(e => { if(e.isIntersecting) e.target.classList.add('in') });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fu').forEach(e => obs.observe(e));
+
+// ── FAQ ACCORDION
+function toggleFaq(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+
+// ── SEO PAGES SWITCHER
+function showSeo(btn, id) {
+  document.querySelectorAll('.seo-tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.seo-page').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+  document.getElementById('seo-pages').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ── DYNAMIC PRICE TABLE
+const PRICES = {
+  hair: [
+    {n:'Женская стрижка', s:'без укладки', t:'45–90 мин', jr:20, md:25, sr:35, ad:50},
+    {n:'Мужская стрижка', s:'классика', t:'30–45 мин', jr:15, md:20, sr:28, ad:40},
+    {n:'Балаяж / Омбре', s:'цена зависит от длины', t:'2.5–4 ч', jr:null, md:120, sr:160, ad:220},
+    {n:'Airtouch', s:'феновая техника', t:'3–5 ч', jr:null, md:null, sr:180, ad:260},
+    {n:'Кератиновое выпрямление', s:'средство включено', t:'3–5 ч', jr:null, md:150, sr:190, ad:260},
+    {n:'Укладка / Blow dry', s:'без мытья головы', t:'30–50 мин', jr:15, md:18, sr:25, ad:35},
+  ],
+  face: [
+    {n:'Чистка лица', s:'ультразвук / механика', t:'60 мин', jr:40, md:60, sr:80, ad:null},
+    {n:'RF-лифтинг', s:'аппаратное омоложение', t:'60 мин', jr:null, md:80, sr:120, ad:null},
+    {n:'LED-терапия', s:'фотобиостимуляция', t:'30 мин', jr:30, md:40, sr:55, ad:null},
+    {n:'Биоревитализация', s:'препарат включён', t:'45 мин', jr:null, md:120, sr:150, ad:null},
+    {n:'Пилинг', s:'химический / энзимный', t:'45 мин', jr:50, md:70, sr:90, ad:null},
+  ],
+  nails: [
+    {n:'Маникюр с гель-лаком', s:'дизайн отдельно', t:'90 мин', jr:25, md:35, sr:48, ad:65},
+    {n:'Педикюр аппаратный', s:'с покрытием', t:'70 мин', jr:30, md:40, sr:55, ad:70},
+    {n:'Наращивание ногтей', s:'гель / биогель', t:'120 мин', jr:null, md:70, sr:90, ad:120},
+    {n:'Nail-art дизайн', s:'стоимость за руку', t:'20–40 мин', jr:8, md:10, sr:15, ad:20},
+  ],
+  brows: [
+    {n:'Ламинирование бровей', s:'коррекция включена', t:'60 мин', jr:null, md:55, sr:70, ad:90},
+    {n:'Коррекция + окрашивание', s:'воск + пинцет', t:'40 мин', jr:18, md:25, sr:35, ad:45},
+    {n:'Наращивание ресниц', s:'классика / объём', t:'120 мин', jr:null, md:70, sr:90, ad:120},
+    {n:'Ламинирование ресниц', s:'с ботокс-составом', t:'60 мин', jr:null, md:60, sr:75, ad:null},
+  ]
+};
+const GRADE_NOTES = {
+  jr: 'Стажёр — опыт до 2 лет, работает под наблюдением. Отличный выбор для простых процедур по выгодной цене.',
+  md: 'Мастер — опыт 2–5 лет. Уверенно выполняет весь спектр базовых и средних по сложности процедур.',
+  sr: 'Старший мастер — опыт 5–10 лет. Специализируется на сложных техниках, рекомендован для трансформаций.',
+  ad: 'Арт-директор — опыт 10+ лет. Эксклюзивные техники, работа со сложными случаями, автор фирменных методик.'
+};
+
+let curGrade = 'jr';
+let curPriceCat = 'all';
+
+function renderTable() {
+  const body = document.getElementById('pt-body');
+  let rows = [];
+  const cats = curPriceCat === 'all' ? Object.keys(PRICES) : [curPriceCat];
+  cats.forEach(cat => {
+    PRICES[cat].forEach(p => {
+      const price = p[curGrade];
+      if(price === null) return;
+      rows.push(`<tr>
+        <td><div class="p-name">${p.n}</div><div class="p-sub">${p.s}</div></td>
+        <td class="p-time">${p.t}</td>
+        <td><div class="p-val">${price} <span style="font-size:13px;color:var(--lt)">BYN</span></div></td>
+      </tr>`);
+    });
+  });
+  body.innerHTML = rows.length
+    ? rows.join('')
+    : `<tr><td colspan="3" style="padding:24px;text-align:center;color:var(--lt);font-style:italic">Для выбранного грейда этот специалист не выполняет данную категорию услуг</td></tr>`;
+}
+
+function setGrade(btn, grade) {
+  document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  curGrade = grade;
+  document.getElementById('grade-note').textContent = GRADE_NOTES[grade];
+  renderTable();
+}
+
+function filterPrice(btn, cat) {
+  document.querySelectorAll('.p-fil').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  curPriceCat = cat;
+  renderTable();
+}
+
+renderTable();
+
+// ── BOOKING FORM
+const SVCS = {
+  hair: ['Женская стрижка','Мужская стрижка','Балаяж / Омбре','Airtouch','Кератиновое выпрямление','Укладка / Blow dry'],
+  face: ['Чистка лица','RF-лифтинг','LED-терапия','Биоревитализация','Пилинг'],
+  nails: ['Маникюр с гель-лаком','Педикюр аппаратный','Наращивание ногтей','Nail-art дизайн'],
+  body: ['Обёртывание тела','Скраб-уход'],
+  brows: ['Ламинирование бровей','Коррекция + окрашивание','Наращивание ресниц','Ламинирование ресниц']
+};
+const TIMES = ['9:00','9:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'];
+let selTime = '', curStep = 1;
+
+function updateSvcList() {
+  const cat = document.getElementById('svc-cat').value;
+  const sel = document.getElementById('svc-name');
+  sel.innerHTML = cat ? SVCS[cat].map(s => `<option value="${s}">${s}</option>`).join('') : '<option value="">— Сначала выберите категорию —</option>';
+}
+function buildSlots() {
+  const d = document.getElementById('bk-date').value;
+  if(!d) return;
+  selTime = '';
+  const seed = parseInt(d.split('-').join('')) || 0;
+  const busy = new Set(TIMES.filter((_,i) => ((seed * (i+7)) % 11) < 3));
+  document.getElementById('time-grid').innerHTML = TIMES.map(t =>
+    `<button class="ts${busy.has(t)?' busy':''}" onclick="pickTime(this,'${t}')">${t}</button>`
+  ).join('');
+}
+function pickTime(btn, t) {
+  if(btn.classList.contains('busy')) return;
+  document.querySelectorAll('.ts').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel'); selTime = t;
+}
+function goStep(n) {
+  if(n > curStep) {
+    if(curStep===1 && (!document.getElementById('svc-cat').value || !document.getElementById('svc-name').value)){shake('p1');return;}
+    if(curStep===2 && (!document.getElementById('bk-date').value || !selTime)){shake('p2');return;}
+  }
+  document.querySelectorAll('.bk-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById('p'+n).classList.remove('hidden');
+  ['si1','si2','si3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.classList.toggle('on', i+1===n);
+    el.classList.toggle('done', i+1<n);
+  });
+  curStep = n;
+  if(n===2){const di=document.getElementById('bk-date');if(!di.min)di.min=new Date().toISOString().split('T')[0];}
+  document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function shake(id){const el=document.getElementById(id);el.style.animation='none';el.offsetHeight;el.style.animation='shakeX .4s ease';}
+async function submitBooking() {
+  const fname=document.getElementById('fname').value.trim();
+  const lname=document.getElementById('lname').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!fname||!lname||!phone){shake('p3');return;}
+  const btn=document.getElementById('submit-btn');btn.textContent='Отправляем...';btn.disabled=true;
+  const masterSel=document.getElementById('master');
+  const promo=document.getElementById('promo').value.trim();
+  const data={type:'booking',timestamp:new Date().toLocaleString('ru-RU'),service:document.getElementById('svc-name').value,master:masterSel.options[masterSel.selectedIndex].text,visitDate:document.getElementById('bk-date').value,visitTime:selTime,firstName:fname,lastName:lname,phone,promo:promo||'—',comment:document.getElementById('comment').value||'—'};
+  const fmt=s=>`<div class="ok-row"><b>${s.split(':')[0]}:</b> ${s.split(':').slice(1).join(':').trim()}</div>`;
+  document.getElementById('ok-summary').innerHTML=[`Услуга: ${data.service}`,`Мастер: ${data.master}`,`Дата и время: ${data.visitDate}, ${data.visitTime}`,`Клиент: ${fname} ${lname}`,`Телефон: ${phone}`,promo?`Промокод: ${promo}`:null].filter(Boolean).map(fmt).join('');
+  document.querySelectorAll('.bk-panel').forEach(p=>p.classList.add('hidden'));
+  document.getElementById('bk-steps').style.opacity='0';
+  document.getElementById('bk-ok').classList.remove('hidden');
+  try{fetch(GS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}catch(e){console.warn(e);}
+}
+function resetForm(){
+  document.getElementById('bk-ok').classList.add('hidden');
+  document.getElementById('bk-steps').style.opacity='1';
+  ['svc-cat','promo'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('svc-name').innerHTML='<option value="">— Сначала выберите категорию —</option>';
+  document.getElementById('master').value='any';
+  document.getElementById('bk-date').value='';
+  document.getElementById('time-grid').innerHTML='<p style="font-size:13px;color:var(--lt);grid-column:1/-1">Выберите дату, чтобы увидеть доступное время</p>';
+  ['fname','lname','phone','comment'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('submit-btn').textContent='✓ Подтвердить запись';
+  document.getElementById('submit-btn').disabled=false;
+  selTime='';curStep=1;goStep(1);
+}
+
+// ── BNPL
+let bnplPlanIdx = 0;
+const BNPL_PLANS = [
+  {parts:3, fee:0},
+  {parts:6, fee:3},
+  {parts:12, fee:2}
+];
+function selectBnpl(idx) {
+  bnplPlanIdx = idx;
+  document.querySelectorAll('.bnpl-card').forEach((c,i)=>c.classList.toggle('sel',i===idx));
+  const types = ['3x0','6x3','12x2'];
+  document.getElementById('bnpl-type').value = types[idx];
+  calcBnpl();
+}
+function calcBnpl() {
+  const svcEl = document.getElementById('bnpl-svc');
+  const customWrap = document.getElementById('bnpl-custom-wrap');
+  let amount;
+  if(svcEl.value === 'custom') {
+    customWrap.style.display = 'block';
+    amount = parseFloat(document.getElementById('bnpl-custom').value) || 0;
+  } else {
+    customWrap.style.display = 'none';
+    amount = parseFloat(svcEl.value) || 0;
+  }
+  if(!amount) return;
+  const typeVal = document.getElementById('bnpl-type').value;
+  const [partsStr, feeStr] = typeVal.split('x');
+  const parts = parseInt(partsStr);
+  const fee = parseFloat(feeStr);
+  let monthly;
+  if(fee === 0) {
+    monthly = amount / parts;
+  } else {
+    monthly = amount * (fee/100) * Math.pow(1+fee/100, parts) / (Math.pow(1+fee/100,parts)-1);
+  }
+  const result = document.getElementById('bnpl-result');
+  result.classList.add('show');
+  document.getElementById('br-total').textContent = amount + ' BYN';
+  document.getElementById('br-count').textContent = parts + ' платежей';
+  document.getElementById('br-monthly').textContent = monthly.toFixed(2) + ' BYN';
+}
+function openBnplForm(){
+  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+// init
+calcBnpl();
+
+// ── SUBSCRIPTION MODAL
+function openSubModal(name, price) {
+  document.getElementById('modal-plan-name').textContent = name;
+  document.getElementById('modal-plan-price').textContent = price + ' BYN/мес';
+  document.getElementById('sub-modal-bg').classList.add('open');
+  document.getElementById('sub-ok').style.display='none';
+  ['sub-name','sub-phone','sub-email'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+function closeSubModal(e) {
+  if(!e || e.target.id==='sub-modal-bg' || !e.target) {
+    document.getElementById('sub-modal-bg').classList.remove('open');
+  }
+}
+function submitSub() {
+  const name = document.getElementById('sub-name').value.trim();
+  const phone = document.getElementById('sub-phone').value.trim();
+  if(!name||!phone){document.getElementById('sub-name').style.borderColor='var(--tc)';return;}
+  document.querySelector('.sub-modal .btn').style.display='none';
+  document.getElementById('sub-ok').style.display='block';
+  try{fetch(GS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'subscription',timestamp:new Date().toLocaleString('ru-RU'),plan:document.getElementById('modal-plan-name').textContent,price:document.getElementById('modal-plan-price').textContent,name,phone,email:document.getElementById('sub-email').value})});}catch(e){console.warn(e);}
+}
+
+// ── EVENT CALCULATOR
+const EV_RENT_BASE = {hen:60, corp:80, wed:70, priv:90};
+const EV_GUESTS_MULT = {2:1, 5:1.3, 8:1.7, 12:2.2};
+const EV_SVC_PRICES = [35, 50, 25, 60, 30, 40];
+
+function calcEvent() {
+  const type = document.getElementById('ev-type').value;
+  const guestsKey = document.getElementById('ev-guests').value;
+  const hours = parseInt(document.getElementById('ev-hours').value);
+  const dayMult = parseFloat(document.getElementById('ev-day').value);
+  const guestsMult = EV_GUESTS_MULT[guestsKey];
+  const guestsNum = {2:2,5:5,8:8,12:12}[guestsKey];
+  const rent = Math.round(EV_RENT_BASE[type] * hours * dayMult * guestsMult);
+  const checkboxes = document.querySelectorAll('.ev-svc-cb input[type=checkbox]');
+  let svcTotal = 0;
+  checkboxes.forEach((cb, i) => { if(cb.checked) svcTotal += EV_SVC_PRICES[i] * guestsNum; });
+  const total = rent + svcTotal;
+  document.getElementById('ecr-guests').textContent = guestsNum + '+';
+  document.getElementById('ecr-hours').textContent = hours + 'ч';
+  document.getElementById('ecr-rent').textContent = rent;
+  document.getElementById('ecr-svcs').textContent = svcTotal;
+  document.getElementById('ecr-total').textContent = total + ' BYN';
+  document.getElementById('ev-result').classList.add('show');
+}
+// init
+calcEvent();
+
+// ── AI CHATBOT CONCIERGE (STAR framework)
+const CHAT_RESPONSES = {
+  'запис': {
+    text: 'Отлично! Давайте запишем вас. 🗓\n\nЧто вас интересует?',
+    quick: ['💇 Волосы', '💅 Ногти', '✨ Лицо', '👁 Брови и ресницы']
+  },
+  'волос': {
+    text: 'Мы специализируемся на сложном окрашивании (балаяж, airtouch, омбре), уходе и укладках.\n\nЦены — от 20 BYN (укладка) до 260 BYN (airtouch у арт-директора). Записаться можно прямо сейчас! 👇',
+    quick: ['📅 Выбрать дату', 'Узнать цены', '← Назад']
+  },
+  'ноят|ноги|педикюр|маникюр|ногт': {
+    text: 'Маникюр с гель-лаком — от 25 BYN, педикюр аппаратный — от 30 BYN.\n\nРаботаем с CND Shellac, Gelish. Стерилизация инструментов обязательна. 💅',
+    quick: ['📅 Записаться', 'Другие услуги']
+  },
+  'лицо|косметолог|rf|чистк': {
+    text: 'Аппаратная косметология — наша гордость! ✨\n\nRF-лифтинг, LED-терапия, биоревитализация, пилинги. Косметолог Ольга — 9 лет опыта. Курсы от 60 BYN за процедуру.',
+    quick: ['📅 Записаться', 'Узнать о курсах']
+  },
+  'брови|ресниц': {
+    text: 'Ламинирование бровей — от 55 BYN, ламинирование ресниц — от 60 BYN, наращивание — от 70 BYN. 👁\n\nПодбираем форму под анатомию лица — никаких шаблонов!',
+    quick: ['📅 Записаться', '← Назад']
+  },
+  'цен|стоим|прайс|сколько': {
+    text: 'Цены зависят от грейда мастера и длины волос:\n\n• Стажёр — самые доступные\n• Мастер / Старший мастер\n• Арт-директор — эксклюзив\n\nПолный прайс 👇',
+    quick: ['📋 Открыть прайс', '📅 Записаться']
+  },
+  'рассрочк|bnpl|части|платеж': {
+    text: 'У нас есть рассрочка без первоначального взноса! 💳\n\n• На 3 части — без %\n• На 6 месяцев — 3% в месяц\n• На 12 месяцев — 2% в месяц\n\nМожно посмотреть в разделе «Рассрочка»!',
+    quick: ['💳 Рассчитать', '📅 Записаться']
+  },
+  'вечеринк|девичник|корпоратив|невест': {
+    text: 'Сдаём салон целиком для закрытых мероприятий! 🥂\n\nДевичники, дни рождения, сборы невесты, корпоративы. Мастера + шампанское + декор.\n\nРассчитайте стоимость в разделе «Вечеринки»!',
+    quick: ['🎉 Калькулятор', '📅 Забронировать']
+  },
+  'подписк|клуб|карт|безлимит': {
+    text: 'Клубная карта — безлимитные укладки + скидки каждый месяц! 💎\n\n• Старт — 89 BYN/мес\n• Прелесть — 179 BYN/мес\n• Элит — 299 BYN/мес\n\nОтменить можно в любой момент!',
+    quick: ['👑 Выбрать план', '📅 Записаться']
+  },
+  'привет|здравств|добрый|hello|hi': {
+    text: 'Привет! 👋 Я Алиса, ваш консьерж.\n\nПомогу записаться, подобрать услугу, рассказать о ценах и акциях. Чем могу помочь?',
+    quick: ['📅 Записаться', '💰 Цены', '🥂 Девичник', '💳 Рассрочка']
+  },
+  'работает|часы|график|время|когда': {
+    text: '⏰ Режим работы:\n\nПонедельник–Суббота: 9:00 – 20:00\nВоскресенье: 10:00 – 18:00\n\nЗапись онлайн доступна 24/7!',
+    quick: ['📅 Записаться', '📍 Адрес']
+  },
+  'адрес|где|находит|барановичи': {
+    text: '📍 Мы находимся в Барановичах:\nул. Примерная, 10\n\nБесплатная парковка во дворе! Также работаем в мессенджерах.',
+    quick: ['📅 Записаться', '📞 Позвонить']
+  }
+};
+
+const DEFAULT_RESP = {
+  text: 'Понял вас! Для более точного ответа лучше всего позвонить нам: +375 (29) 123-45-67 или записаться онлайн. Я также могу помочь с общими вопросами! 😊',
+  quick: ['📅 Записаться', '💰 Цены', '🥂 Девичник', '💳 Рассрочка']
+};
+
+let chatOpen = false;
+let chatHistory = [];
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  const hint = document.getElementById('chat-hint');
+  const notif = document.querySelector('.chat-notif');
+  win.classList.toggle('open', chatOpen);
+  if(chatOpen) {
+    hint.style.display = 'none';
+    if(notif) notif.style.display='none';
+    if(chatHistory.length === 0) {
+      setTimeout(()=>addBotMsg('Привет! 👋 Я Алиса — консьерж салона красоты.\n\nПомогу записаться онлайн, подобрать услугу или ответить на любые вопросы. Как вам помочь?'), 400);
+    }
+  }
+}
+
+function addBotMsg(text, quicks) {
+  const msgs = document.getElementById('chat-msgs');
+  const msgEl = document.createElement('div');
+  msgEl.className = 'msg bot';
+  msgEl.innerHTML = `<div class="msg-av">✦</div><div class="msg-bbl">${text.replace(/\n/g,'<br>')}</div>`;
+  msgs.appendChild(msgEl);
+  msgs.scrollTop = msgs.scrollHeight;
+  if(quicks) {
+    const qEl = document.getElementById('chat-quick');
+    qEl.innerHTML = quicks.map(q=>`<button class="qbtn" onclick="sendQuick('${q}')">${q}</button>`).join('');
+  }
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chat-msgs');
+  const msgEl = document.createElement('div');
+  msgEl.className = 'msg usr';
+  msgEl.innerHTML = `<div class="msg-bbl">${text}</div>`;
+  msgs.appendChild(msgEl);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chat-msgs');
+  const el = document.createElement('div');
+  el.className = 'msg bot'; el.id = 'typing';
+  el.innerHTML = `<div class="msg-av">✦</div><div class="msg-bbl"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing');
+  if(el) el.remove();
+}
+
+function findResponse(text) {
+  const t = text.toLowerCase();
+  for(const [key, resp] of Object.entries(CHAT_RESPONSES)) {
+    const patterns = key.split('|');
+    if(patterns.some(p => t.includes(p))) return resp;
+  }
+  // Action buttons
+  if(t.includes('записат') || t.includes('дату')) {
+    document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+    return {text:'Перехожу к форме записи! 📅 Заполните данные — и вы в расписании.', quick:['💰 Цены','🥂 Девичник']};
+  }
+  if(t.includes('прайс') || t.includes('открыть')) {
+    document.getElementById('prices').scrollIntoView({behavior:'smooth'});
+    return {text:'Открываю прайс-лист! 📋', quick:['📅 Записаться']};
+  }
+  if(t.includes('рассчитать') || t.includes('калькулятор')) {
+    document.getElementById('bnpl').scrollIntoView({behavior:'smooth'});
+    return {text:'Открываю калькулятор рассрочки! 💳', quick:['📅 Записаться']};
+  }
+  if(t.includes('выбрать план')) {
+    document.getElementById('subscription').scrollIntoView({behavior:'smooth'});
+    return {text:'Открываю планы подписки! 👑', quick:['📅 Записаться']};
+  }
+  if(t.includes('позвонить')) {
+    return {text:'Наш номер: +375 (29) 123-45-67 📞\n\nЗвоните в часы работы!', quick:['📅 Записаться']};
+  }
+  return DEFAULT_RESP;
+}
+
+function sendMsg() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  addUserMsg(text);
+  chatHistory.push(text);
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    const resp = findResponse(text);
+    addBotMsg(resp.text, resp.quick);
+  }, 700 + Math.random()*400);
+}
+
+function sendQuick(text) {
+  if(!chatOpen) { chatOpen=true; document.getElementById('chat-window').classList.add('open'); }
+  addUserMsg(text);
+  chatHistory.push(text);
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    const resp = findResponse(text);
+    addBotMsg(resp.text, resp.quick);
+  }, 600 + Math.random()*300);
+}
+
+// Show hint after 3s
+setTimeout(()=>{
+  const hint = document.getElementById('chat-hint');
+  if(!chatOpen && hint) hint.style.display='block';
+},3000);
+
+// ── QUIZ
+const qAnswers = [null, null, null, null];
+const RECS = {
+  0: [{h:'Питательный уход для волос', p:'Рекомендуем начать с комплекса: глубокое восстановление + ламинирование. Ваши волосы скажут спасибо!'}, {h:'Экспресс-укладка + уход', p:'Идеально для поддержания результата дома: маска Olaplex + профессиональная сушка.'}],
+  1: [{h:'Комплекс для кожи лица', p:'Начните с диагностики. Косметолог Ольга подберёт именно вашу программу — от чистки до RF-лифтинга.'}, {h:'Домашний уход: основа основ', p:'Увлажнение, SPF и ретинол на ночь — три кита здоровой кожи.'}],
+  2: [{h:'SPA-маникюр + педикюр', p:'Комплекс с парафином и укрепляющим базовым покрытием CND. Руки будут в идеале.'}, {h:'Уход за кутикулой', p:'Профессиональное масло для кутикулы + аппаратная обработка раз в месяц.'}],
+  3: [{h:'Ламинирование бровей', p:'Идеально для тех, кто хочет всегда выглядеть ухоженно без ежедневного макияжа.'}, {h:'Ламинирование ресниц', p:'Завивка + питание собственных ресниц. Ресницы как после туши, но настоящие!'}]
+};
+
+function pickQ(btn, q, a) {
+  btn.closest('.quiz-opts').querySelectorAll('.qopt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  qAnswers[q] = a;
+}
+
+function nextQ(n) {
+  document.querySelectorAll('.quiz-panel').forEach(p => p.classList.remove('on'));
+  if(n >= 0 && n <= 3) {
+    document.getElementById('qp'+n).classList.add('on');
+    ['qd0','qd1','qd2','qd3'].forEach((id,i) => {
+      document.getElementById(id).classList.toggle('done', i < n);
+      document.getElementById(id).classList.toggle('on', i === n);
+    });
+  }
+}
+
+async function submitQuiz() {
+  const name = document.getElementById('q-name').value.trim();
+  const phone = document.getElementById('q-phone').value.trim();
+  if(!name || !phone){
+    document.getElementById('qp3').style.animation='none';
+    document.getElementById('qp3').offsetHeight;
+    document.getElementById('qp3').style.animation='shakeX .4s ease';
+    return;
+  }
+  const cat = qAnswers[0] !== null ? qAnswers[0] : 0;
+  const recs = RECS[cat] || RECS[0];
+  document.getElementById('q-recs').innerHTML = recs.map(r =>
+    `<div class="qr-rec"><h5>${r.h}</h5><p>${r.p}</p></div>`).join('');
+  document.getElementById('qp3').classList.remove('on');
+  document.getElementById('q-result').classList.add('on');
+  try{fetch(GS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'quiz',timestamp:new Date().toLocaleString('ru-RU'),name,phone,answers:JSON.stringify(qAnswers)})});}catch(e){console.warn(e);}
+}
+
+// ── GIFT CERTIFICATES
+let certAmt = 100;
+function setAmt(btn, val) {
+  document.querySelectorAll('.amt').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const custom = document.getElementById('amt-custom');
+  if(val === 0) {
+    custom.style.display = 'block'; certAmt = parseInt(custom.value) || 50;
+  } else {
+    custom.style.display = 'none'; certAmt = val;
+  }
+  document.getElementById('cv-amount').innerHTML = certAmt + ' <span>BYN</span>';
+  document.getElementById('cert-price').textContent = certAmt + ' BYN';
+}
+function customAmt(inp) {
+  certAmt = Math.max(50, parseInt(inp.value) || 50);
+  document.getElementById('cv-amount').innerHTML = certAmt + ' <span>BYN</span>';
+  document.getElementById('cert-price').textContent = certAmt + ' BYN';
+}
+function updateCertPreview() {
+  const n = document.getElementById('cert-to').value.trim() || 'Получателя';
+  document.getElementById('cv-name').textContent = n;
+}
+function buyCert() {
+  const email = document.getElementById('cert-email').value.trim();
+  if(!email){ document.getElementById('cert-email').style.borderColor='var(--tc)'; return; }
+  const code = 'SALON-' + Math.random().toString(36).substr(2,4).toUpperCase() + Math.random().toString(36).substr(2,2).toUpperCase();
+  document.getElementById('co-code-val').textContent = code;
+  document.getElementById('cert-form').style.display = 'none';
+  document.getElementById('cert-ok').classList.add('on');
+  try{fetch(GS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'certificate',timestamp:new Date().toLocaleString('ru-RU'),amount:certAmt,to:document.getElementById('cert-to').value||'—',email,code,message:document.getElementById('cert-msg').value||'—'})});}catch(e){console.warn(e);}
+}
+function copyCode() {
+  navigator.clipboard.writeText(document.getElementById('co-code-val').textContent);
+  document.querySelector('.co-copy').textContent = 'Скопировано ✓';
+}
+function resetCert() {
+  document.getElementById('cert-ok').classList.remove('on');
+  document.getElementById('cert-form').style.display = '';
+  document.getElementById('cert-to').value='';
+  document.getElementById('cert-email').value='';
+  document.getElementById('cert-msg').value='';
+  document.getElementById('cv-name').textContent='Получателя';
+  document.querySelector('.co-copy').textContent='Копировать';
+  setAmt(document.querySelectorAll('.amt')[1], 100);
+  updateCertPreview();
+}
+</script>
+<style>
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+</style>
+<!-- ═══════════════════════════════════════
+     AI CHATBOT CONCIERGE
+═══════════════════════════════════════ -->
+<div class="chat-bubble" id="chat-bubble">
+  <div class="chat-hint" id="chat-hint">Записаться онлайн 24/7 ✦</div>
+  <button class="chat-open-btn" id="chat-open-btn" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <div class="chat-notif">1</div>
+  </button>
+  <div class="chat-window" id="chat-window">
+    <div class="chat-hdr">
+      <div class="chat-av">✦</div>
+      <div class="chat-hdr-txt">
+        <div class="chat-hdr-name">Алиса — консьерж</div>
+        <div class="chat-hdr-status">Онлайн · Отвечаю мгновенно</div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-msgs" id="chat-msgs"></div>
+    <div class="chat-quick" id="chat-quick">
+      <button class="qbtn" onclick="sendQuick('Хочу записаться')">📅 Записаться</button>
+      <button class="qbtn" onclick="sendQuick('Узнать цены')">💰 Цены</button>
+      <button class="qbtn" onclick="sendQuick('Рассрочка')">💳 Рассрочка</button>
+      <button class="qbtn" onclick="sendQuick('Девичник')">🥂 Девичник</button>
+    </div>
+    <div class="chat-inp">
+      <input type="text" id="chat-input" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="chat-send" onclick="sendMsg()">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
